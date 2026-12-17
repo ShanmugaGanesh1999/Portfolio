@@ -4,13 +4,16 @@
 // Resume and email follow the published resume
 // ============================================================
 
+const phone = import.meta.env?.VITE_PHONE || "(216) 466-6648";
+const nationalPhone = phone.replace(/^\s*\+?1[ .-]*/, "");
+
 export const PERSONAL = {
   name: "SHANMUGA GANESH",
   role: "Senior Full-Stack AI and Data Engineer",
   specialty: ["Full Stack AI Engineering", "Data Engineering & Lakehouse", "Entity Resolution & MDM"],
   focus: "Building enterprise, fintech, healthcare, and AI platforms with Java, Python, PySpark, React, Next.js, and AWS. Leading engineering teams on data pipelines, entity resolution, and customer-facing APIs.",
   email: "1999ganesh2@gmail.com",
-  phone: import.meta.env?.VITE_PHONE || "(216) 466-6648",
+  phone: "+1 " + nationalPhone,
   location: "Cleveland, OH",
   status: "8+ years of full-stack AI and data engineering experience. Open to full-time opportunities.",
   resumeUrl: "/Shanmuga_Ganesh_Resume.pdf",
@@ -35,12 +38,25 @@ export const STATS = [
 export const ABOUT = {
   paragraphs: [
     "Senior Full-Stack AI and Data Engineer with 8+ years of experience building enterprise, fintech, healthcare, and AI platforms. I work with Java, Python, PySpark, React, Next.js, and AWS.",
+    "I build AI agents with LangGraph and MCP, coordinate multiple agents around shared specifications and use Claude Code, OpenAI Codex and GitHub Copilot in development.",
     "I lead engineering teams on Sherwin-Williams' AI-SDLC platform for 2K+ learners. My work spans Databricks Medallion pipelines, Spark performance tuning, and entity matching that resolves records into canonical IDs.",
     "I built a security master for fintech market data and clinical research pipelines with record linkage, deduplication, and data quality scoring. I focus on distributed systems, big data engineering, customer-facing APIs, and technical leadership.",
   ],
 };
 
 export const TECH_STACK = [
+  {
+    title: "AI_Engineering",
+    status: "AGENTS",
+    statusColor: "accent",
+    items: ["AI Agents / Multi-agent orchestration / LangGraph / MCP", "Tool calling / Human approval / Hybrid RAG / LLM evaluation", "Amazon Bedrock / Azure OpenAI / OpenSearch"],
+  },
+  {
+    title: "AI_Assisted_Development",
+    status: "TOOLS",
+    statusColor: "success",
+    items: ["Claude Code / OpenAI Codex / GitHub Copilot", "Spec-driven development / Automated code review / Test execution"],
+  },
   {
     title: "Languages",
     status: "CORE",
@@ -51,13 +67,19 @@ export const TECH_STACK = [
     title: "Frontend",
     status: "UI",
     statusColor: "accent",
-    items: ["React / Next.js", "Angular", "HTML5 / CSS3"],
+    items: ["React", "HTML5 / CSS3", "JavaScript / TypeScript"],
+  },
+  {
+    title: "Frameworks",
+    status: "WEB",
+    statusColor: "accent",
+    items: ["Next.js / Angular / Tailwind CSS", "Spring Boot / Django REST / FastAPI / Express"],
   },
   {
     title: "Backend_And_APIs",
     status: "SERVICES",
     statusColor: "variable",
-    items: ["Spring Boot / Spring Security / Hibernate", "Django REST / FastAPI / Node.js / Celery", "REST / GraphQL / WebSockets / API Versioning", "Prisma / Drizzle ORM"],
+    items: ["Spring Security / Hibernate", "Node.js / Celery / BullMQ", "REST / GraphQL / WebSockets / API Versioning", "Prisma / Drizzle ORM"],
   },
   {
     title: "Data_Engineering",
@@ -81,7 +103,7 @@ export const TECH_STACK = [
     title: "AI_And_ML",
     status: "AI",
     statusColor: "keyword",
-    items: ["PyTorch / CUDA / scikit-learn", "GPT / BERT / RAG / LLM Workflows", "Prompt Engineering / OpenAI APIs", "ML Pipelines / Anomaly Detection"],
+    items: ["PyTorch / scikit-learn", "GPT / BERT / RAG / LLM Workflows", "Prompt Engineering / OpenAI APIs", "ML Pipelines / Anomaly Detection"],
   },
   {
     title: "Cloud_And_DevOps",
@@ -99,7 +121,7 @@ export const TECH_STACK = [
     title: "Tools",
     status: "WORKFLOW",
     statusColor: "variable",
-    items: ["Git / GitHub Copilot / Claude / OpenAI Codex", "SonarQube / SonarCloud", "ServiceNow / Jira"],
+    items: ["Git", "SonarQube / SonarCloud", "ServiceNow / Jira"],
   },
   {
     title: "Architecture",
@@ -116,7 +138,7 @@ export const EXPERIENCE = [
     company: "Sherwin-Williams",
     location: "Cleveland, OH",
     description: [
-      "Led a team of 5 engineers on Cover the Codebase, an AI-SDLC platform for 2K+ learners. Owned design reviews, code reviews, and pipeline standards while building configurable intake across GitHub, Copilot, Claude, Codex, SonarQube/SonarCloud, ServiceNow, and Jira.",
+      "Led a team of 5 engineers on Cover the Codebase, an AI-SDLC platform for 2K+ learners. Used Claude Code and GitHub Copilot in development. Owned design reviews, code reviews, and pipeline standards while building configurable intake across GitHub, Copilot, Claude, Codex, SonarQube/SonarCloud, ServiceNow, and Jira.",
       "Built an entity matching service that resolved 2M+ records from GitHub, Entra ID, Pluralsight, and Copilot into canonical learner IDs. Deterministic and fuzzy matching, deduplication, and identity mapping achieved a 98% match rate.",
       "Architected Databricks Medallion pipelines processing 1.3M+ daily events with PySpark, Delta Lake, Unity Catalog, and Lakeflow Jobs. Partitioning, broadcast joins, skew handling, and Z-ordering cut runtime by 33% across 23 adoption metrics.",
       "Designed Lakebase PostgreSQL schemas with data quality scoring, status assignment, and correction-aware upserts for downstream dashboards. Load-tested at 5.4M rows and 2K concurrent queries.",
@@ -132,7 +154,7 @@ export const EXPERIENCE = [
     description: [
       "Built an AI-assisted quality system for clinical microbiome research data. Feature validation, statistical filtering, and metadata anomaly detection reduced false-positive carryover by 35% across 32K+ HMP samples totaling 48+ TB.",
       "Engineered a Python HPC sequencing pipeline with QIIME2 and DADA2 for clinical sample ingestion, quality control, and taxonomy profiling. Scalable, reproducible execution cut analysis turnaround by 30%.",
-      "Standardized clinical metadata and sample records across research cohorts with validation rules, deduplication, and automated quality checks. Improved pipeline reproducibility by 40% and produced ML-ready healthcare datasets.",
+      "Standardized clinical metadata and sample records across research cohorts with validation rules, deduplication, and automated quality checks. Improved pipeline reproducibility by 39% and produced ML-ready healthcare datasets.",
     ],
     tags: ["PYTHON", "HPC", "QIIME2", "DADA2", "DATA QUALITY"],
     tagColor: "success",
@@ -144,6 +166,7 @@ export const EXPERIENCE = [
     location: "Cleveland, OH",
     description: [
       { text: "Led a 3-engineer team on a Java and Python Market Data Aggregation Platform, owning architecture and design reviews. Built a security master matching 3.1M+ instruments across 40 vendor feeds by CUSIP, ISIN, and ticker into canonical IDs.", projectId: "market-data", linkText: "Market Data Aggregation Platform" },
+      "Worked on risk management for a banking customer, Fish Furniture’s retail operations platform, the NOVA research terminal and NOVA Broadcast. Provided technology consulting for UPwin AI.",
       "Built Django REST APIs and React interfaces for customer-facing and internal self-service tools. Query optimization, payload tuning, and cleaner service calls reduced API latency by 32%.",
       "Engineered configurable ingestion with WebSockets and Celery to onboard vendor feeds through schema reconciliation without code changes. Processed 1.8M records per hour, or 43M+ daily, with retry handling and fault tolerance.",
       "Designed PostgreSQL data models over 45M+ rows with validation and quality scoring rules. Improved query performance by 41% and set data-modeling standards for the team.",
@@ -157,9 +180,10 @@ export const EXPERIENCE = [
     company: "ZOHO Corporation",
     location: "Chennai, India",
     description: [
+      "In August, I took ownership of several CRM features, including Quick Create for adding related records from a lookup field.",
       { text: "Revamped the Tax Configuration system using Java and API versioning. Enabled backward-compatible tax workflows across 7+ integrated systems with scalable design and reliable release management.", projectId: "tax-config", linkText: "Tax Configuration system" },
-      { text: "Built a Java NIO Custom Validation Rules system for CRM record creation and edit flows. Processed 1.47+M records per day with non-blocking validation and high-throughput execution.", projectId: "record-validation", linkText: "Custom Validation Rules" },
-      { text: "Built a Kafka-based Rollup Summary pipeline to update parent aggregation fields from child record changes. Processed 13+M record events per day with an event-driven architecture.", projectId: "rollup-summary", linkText: "Rollup Summary" },
+      { text: "Built a Java NIO Custom Validation Rules system for CRM record creation and edit flows. Processed 2.3 million records per hour using non-blocking I/O.", projectId: "record-validation", linkText: "Custom Validation Rules" },
+      { text: "Built a Kafka-based Rollup Summary pipeline to update parent aggregation fields from child record changes. Processed 1.8 million record events per second by decoupling record updates from aggregation.", projectId: "rollup-summary", linkText: "Rollup Summary" },
       { text: "Rebuilt Zoho CRM Recent Items storage to cache each user's latest 20 records. Reduced retrieval latency by 50% and improved record navigation.", projectId: "recent-items", linkText: "Recent Items" }
     ],
     tags: ["JAVA", "NIO", "KAFKA", "API VERSIONING"],
@@ -194,7 +218,7 @@ export const PROJECTS = [
   {
     title: "AI Assisted Microbiome Quality System",
     description:
-      "Clinical microbiome quality system covering 32K+ HMP samples and 48+ TB. Python HPC pipelines use QIIME2 and DADA2. Reduced false-positive carryover by 35%, analysis turnaround by 30%, and improved reproducibility by 40%.",
+      "Clinical microbiome quality system covering 32K+ HMP samples and 48+ TB. Python HPC pipelines use QIIME2 and DADA2. Reduced false-positive carryover by 35%, analysis turnaround by 30%, and improved reproducibility by 39%.",
     status: "ACTIVE",
     statusColor: "success",
     tags: ["PYTHON", "AI", "MICROBIOME"],
@@ -221,7 +245,7 @@ export const PROJECTS = [
   {
     title: "Tax Configuration Engine",
     description:
-      "Java and API versioning support backward-compatible CRM tax workflows across 7+ integrated systems. Related CRM systems process 1.47+M validation records per day and 13+M rollup record events per day.",
+      "Java and API versioning support backward-compatible CRM tax workflows across 7+ integrated systems. Related work included Quick Create, Recent Items, Java NIO validation and Kafka rollups.",
     status: "ACTIVE",
     statusColor: "success",
     tags: ["JAVA", "KAFKA", "REDIS"],
@@ -254,8 +278,18 @@ export const CERTIFICATIONS = [
 export const EDUCATION = [
   {
     institution: "Case Western Reserve University",
-    degree: "MS Computer Science",
-    detail: "GPA 3.78 | Cleveland, OH | 2025",
+    degree: "MS in Computer Science",
+    city: "Cleveland, OH",
+    gpa: "3.78",
+    detail: "GPA 3.78 | Cleveland, OH",
+    coursework: "",
+  },
+  {
+    institution: "Anna University",
+    degree: "Bachelor’s in Information Technology",
+    city: "Chennai",
+    gpa: "3.45",
+    detail: "GPA 3.45 | Chennai",
     coursework: "",
   },
 ];

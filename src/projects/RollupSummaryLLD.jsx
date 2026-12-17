@@ -25,13 +25,5 @@ const data = {
 };
 
 export default function RollupSummaryLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "RollupDefinition.java": "accent",
-    "RollupEvent.java": "success",
-    "AggregatedResult.java": "variable",
-    "RollupService.java": "func",
-    "RollupEngine.java": "keyword",
-    "Demo.java": "string",
-  }}
-  entitiesCols="sm:grid-cols-3" />;
+  return <GenericLLD data={data} entitiesCols="sm:grid-cols-3" />;
 }

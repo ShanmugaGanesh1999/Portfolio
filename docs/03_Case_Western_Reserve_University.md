@@ -12,7 +12,7 @@
 
 - Engineered a Python HPC sequencing pipeline with QIIME2 and DADA2 for clinical sample ingestion, quality control, and taxonomy profiling. Scalable, reproducible execution cut analysis turnaround by 30%.
 
-- Standardized clinical metadata and sample records across research cohorts with validation rules, deduplication, and automated quality checks. Improved pipeline reproducibility by 40% and produced ML-ready healthcare datasets.
+- Standardized clinical metadata and sample records across research cohorts with validation rules, deduplication, and automated quality checks. Improved pipeline reproducibility by 39% and produced ML-ready healthcare datasets.
 
 ## Project: AI Assisted Microbiome Quality System
 
@@ -25,7 +25,7 @@ Feature validation, statistical filtering, and metadata anomaly detection reduce
 ### Results
 
 - Analysis turnaround decreased by 30%.
-- Pipeline reproducibility improved by 40%.
+- Pipeline reproducibility improved by 39%.
 - The pipelines produced ML-ready healthcare datasets.
 
 ## Education

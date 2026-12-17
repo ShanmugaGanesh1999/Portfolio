@@ -25,13 +25,5 @@ const data = {
 };
 
 export default function ValidationLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "ValidationRule.java": "accent",
-    "ValidationContext.java": "variable",
-    "ValidationResult.java": "success",
-    "ValidationExecutor.java": "keyword",
-    "AsyncValidationService.java": "func",
-    "ExternalAPIValidator.java": "comment",
-    "Demo.java": "string",
-  }} />;
+  return <GenericLLD data={data} />;
 }

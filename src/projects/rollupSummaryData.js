@@ -475,4 +475,4 @@ export const BOTTLENECKS = {
 };
 
 export const SUMMARY =
-  "This system handles 6,500+ aggregation tasks/week (~15 tasks/minute) at <100ms latency by decoupling writes via Kafka, using incremental updates for 80% of cases, and caching aggressively in Redis. The architecture scales horizontally (partition Kafka by parent ID, shard PostgreSQL by org) and degrades gracefully under load (eventual consistency, circuit breakers). The Rollup Engine's incremental logic is the differentiator, avoiding full table scans for Sum/Count operations while falling back to full aggregation for complex functions.";
+  "In this example, the target is 6,500+ aggregation tasks per week with recalculation under 100 ms. Kafka separates aggregation from writes, incremental updates cover 80% of cases, and Redis caches the results. The architecture scales horizontally (partition Kafka by parent ID, shard PostgreSQL by org) and degrades gracefully under load (eventual consistency, circuit breakers). The Rollup Engine's incremental logic is the differentiator, avoiding full table scans for Sum/Count operations while falling back to full aggregation for complex functions.";

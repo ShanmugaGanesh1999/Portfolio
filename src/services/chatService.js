@@ -154,6 +154,7 @@ export async function chatQuery(
 export function getSuggestedQuestions() {
   return [
     "What is Shanmuga currently working on?",
+    "Which AI agents has he built?",
     "What are his technical skills?",
     "Tell me about the Market Data project",
     "What did he build at Zoho?",

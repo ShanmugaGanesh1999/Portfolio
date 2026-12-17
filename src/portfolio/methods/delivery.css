@@ -1,0 +1,610 @@
+.dv-figure {
+  --dv-ember: #ff774b;
+  --dv-muted: #c6c5bf;
+  --dv-edge: 1px solid #575754;
+  --dv-panel: #242423;
+  --dv-gap: clamp(20px, 3.7cqi, 36px);
+  container-type: inline-size;
+  background: radial-gradient(#ffffff21 1px, transparent 1.3px) 0 0/16px 16px
+    #191918;
+  border-radius: 14px;
+  color: #fff;
+  padding: clamp(16px, 4%, 38px);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.dv-figure > div {
+  font-size: clamp(14px, 2.05cqi, 17px);
+}
+.dv-figure button {
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: inherit;
+  background: var(--dv-panel);
+  border: var(--dv-edge);
+  border-radius: 10px;
+}
+.dv-figure button:hover {
+  border-color: white;
+}
+.dv-figure button[aria-pressed="true"] {
+  background: #392820;
+  border-color: var(--dv-ember);
+}
+.dv-figure :is(button, input):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.dv-figure svg {
+  flex: none;
+}
+.dv-figure strong {
+  font-weight: 620;
+}
+.dv-figure small {
+  font-size: clamp(11px, 1.7cqi, 13px);
+  font-weight: 540;
+  color: var(--dv-muted);
+}
+.dv-figure .dv-switch {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: var(--dv-gap);
+  flex-wrap: wrap;
+  font-size: clamp(13px, 1.8cqi, 15px);
+}
+.dv-switch button {
+  border-radius: 40px;
+  padding: 0.55em clamp(10px, 2.4cqi, 20px);
+  font-weight: 530;
+  min-height: 38px;
+}
+.dv-switch button[aria-pressed="true"] {
+  background: var(--orange);
+  color: #101010;
+  border-color: transparent;
+}
+.dv-trace {
+  margin-top: var(--dv-gap);
+  border-top: 1px solid #ffffff30;
+  padding-top: 1em;
+  display: flex;
+  gap: 0.7em;
+  color: var(--dv-muted);
+  text-wrap: pretty;
+}
+.dv-trace svg {
+  margin-top: 2px;
+  color: var(--dv-ember);
+}
+.dv-trace b {
+  color: #fff;
+  font-weight: 590;
+}
+.dv-mcp,
+.dv-pressure {
+  display: grid;
+  grid-template-columns: 1fr 10% 1fr 10% 1fr;
+  align-items: center;
+  text-align: center;
+}
+.dv-node {
+  border: var(--dv-edge);
+  border-radius: 10px;
+  background: var(--dv-panel);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 8.5em;
+  font-weight: 580;
+  padding: 0.5em;
+  height: 100%;
+}
+.dv-node svg {
+  width: 1.8em;
+  height: 1.8em;
+  margin-bottom: 0.65em;
+  color: var(--dv-ember);
+}
+.dv-mcp > svg,
+.dv-pressure > svg,
+.dv-wire {
+  justify-self: center;
+  color: var(--dv-ember);
+}
+.dv-wire {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  display: grid;
+  justify-items: center;
+}
+.dv-return {
+  grid-column: 3/-1;
+  position: relative;
+  margin-inline: 18.75%;
+  color: var(--dv-ember);
+  height: 2.4em;
+  border: 1.5px solid;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.dv-return > svg {
+  position: absolute;
+  left: -8px;
+  top: -1px;
+  transform: rotate(90deg);
+}
+.dv-return > span {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(12px, 1.8cqi, 15px);
+  background: #191918;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.dv-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.5cqi, 16px);
+}
+.dv-pillars button {
+  display: grid;
+  justify-items: start;
+  padding: clamp(12px, 2.8cqi, 25px);
+  text-align: left;
+  gap: 0.55em;
+  align-content: start;
+}
+.dv-pillars button > svg,
+.dv-pillars button[aria-pressed="true"] span svg {
+  color: var(--dv-ember);
+}
+.dv-pillars strong {
+  font-size: clamp(16px, 2.35cqi, 21px);
+  margin: 0.35em 0;
+}
+.dv-pillars span {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  color: var(--dv-muted);
+  font-size: clamp(13px, 1.9cqi, 16px);
+}
+.dv-release {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+}
+.dv-release button {
+  border: 0;
+  background: none;
+  display: grid;
+  justify-items: center;
+  position: relative;
+  gap: 0.6em;
+}
+.dv-release button[aria-pressed="true"] {
+  background: none;
+  color: var(--dv-ember);
+}
+.dv-release button span {
+  display: grid;
+  place-items: center;
+  border: var(--dv-edge);
+  background: var(--dv-panel);
+  border-radius: 50%;
+  width: clamp(53px, 9cqi, 72px);
+  aspect-ratio: 1;
+  transition: background-color 0.3s;
+}
+.dv-release button:hover span {
+  border-color: white;
+}
+.dv-release button[aria-pressed="true"] span {
+  border-color: transparent;
+  color: var(--ink);
+  background: var(--orange);
+  box-shadow: 0 0 0 4px #ff501d30;
+}
+.dv-release button > svg {
+  position: absolute;
+  right: -8px;
+  top: clamp(18.5px, calc(4.5cqi - 8px), 28px);
+  color: var(--dv-ember);
+}
+.dv-release .dv-return {
+  grid-column: 1/-1;
+  margin: 1em 10% 0;
+}
+.dv-pressure strong {
+  display: block;
+  color: white;
+  margin-bottom: 0.6em;
+  font-size: 1.1em;
+  letter-spacing: -0.03em;
+}
+.dv-pressure > div:not(.dv-node) {
+  color: var(--dv-muted);
+  line-height: 1.7;
+}
+.dv-plan {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6%;
+  align-items: center;
+}
+.dv-estimate,
+.dv-phases {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25em 0.5em;
+}
+.dv-estimate {
+  margin-bottom: 1em;
+}
+.dv-estimate:last-child {
+  margin: 0;
+}
+.dv-estimate b,
+.dv-axis strong,
+.dv-phases > span {
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+  color: var(--dv-ember);
+}
+.dv-estimate input {
+  grid-column: 1/-1;
+  width: 100%;
+  accent-color: var(--orange);
+  cursor: pointer;
+  height: 24px;
+}
+.dv-axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.dv-axis:last-child {
+  margin-left: 42px;
+  font-size: 13px;
+  color: var(--dv-muted);
+}
+.dv-axis strong {
+  font-size: 1.3em;
+}
+.dv-curve {
+  margin: 1em 0 1em 42px;
+  color: var(--dv-ember);
+  height: clamp(120px, 19cqi, 175px);
+  position: relative;
+  background:
+    linear-gradient(#ffffff26 1px, transparent 1px) 0 0/100% 25%,
+    linear-gradient(to right, #ffffff26 1px, transparent 1px) 0 0/16.667% 100%;
+  border-bottom: var(--dv-edge);
+  border-right: var(--dv-edge);
+}
+.dv-ticks {
+  position: absolute;
+  inset: -9px calc(100% + 10px) -9px -48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 12px;
+  color: var(--dv-muted);
+}
+.dv-curve svg {
+  overflow: visible;
+
+  width: 100%;
+  height: 100%;
+}
+.dv-curve span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border: 3px solid;
+  box-shadow: 0 0 0 6px #ff501d30;
+}
+.dv-stack {
+  display: grid;
+  gap: 6px;
+}
+.dv-stack button {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: clamp(8px, 2cqi, 20px);
+  text-align: left;
+  padding: 0.8em 1em;
+}
+.dv-stack button svg:first-child,
+.dv-stack button[aria-pressed="true"] span {
+  color: var(--dv-ember);
+}
+.dv-stack span {
+  color: var(--dv-muted);
+  font-size: 0.9em;
+}
+.dv-session,
+.dv-inner {
+  display: grid;
+  border: var(--dv-edge);
+  border-radius: 12px;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: clamp(18px, 3.3cqi, 32px) 2%;
+  gap: 2%;
+}
+.dv-session {
+  grid-template-columns: auto auto 1fr auto auto;
+  border-style: dashed;
+}
+.dv-session small {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  transform: translateY(-50%);
+  padding: 0 8px;
+  background: #191918;
+}
+.dv-session svg {
+  color: var(--dv-ember);
+  justify-self: center;
+}
+.dv-inner {
+  grid-template-columns: 1fr 1.4fr 1fr;
+  border-color: var(--dv-ember);
+}
+.dv-inner > div {
+  display: grid;
+  gap: 0.5em;
+  justify-items: center;
+}
+.dv-inner > div:nth-of-type(2) {
+  font-size: clamp(12px, 1.7cqi, 14px);
+  color: var(--dv-muted);
+}
+.dv-long,
+.dv-short {
+  grid-column: 1/-1;
+}
+.dv-long,
+.dv-short button::before {
+  height: 36px;
+  display: block;
+  background: linear-gradient(90deg, currentColor 72%, transparent 72%) 0 0 /
+    calc(100% / 120) 100%;
+  color: var(--dv-muted);
+}
+.dv-long {
+  margin: 0.5em 0 var(--dv-gap);
+}
+.dv-short {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin: 0.5em 0;
+}
+.dv-short button {
+  background: none;
+  border: 0;
+  font-size: 13px;
+  color: var(--dv-muted);
+  border-radius: 2px;
+  padding: 0 5% 5%;
+}
+.dv-short button::before {
+  content: "";
+  margin-bottom: 0.6em;
+  background-size: calc(100% / 12) 100%;
+  color: inherit;
+}
+.dv-short button:hover {
+  color: white;
+}
+.dv-short button[aria-pressed="true"],
+.dv-phases svg {
+  color: var(--dv-ember);
+}
+.dv-phases svg {
+  grid-column: 1/-1;
+  transform: translateX(-50%);
+  transition: margin 0.3s;
+}
+.dv-phases + .dv-trace {
+  margin-top: 0.2em;
+}
+@container (max-width:590px) {
+  .dv-plan,
+  .dv-pillars {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dv-plan {
+    gap: 30px;
+  }
+  .dv-pillars button {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    width: 100%;
+    gap: 8px 14px;
+  }
+  .dv-pillars button > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .dv-pillars span {
+    grid-column: 2;
+  }
+  .dv-session {
+    grid-template-columns: 1fr;
+    padding: 18px 10px;
+    gap: 6px;
+  }
+  .dv-session > svg {
+    transform: rotate(90deg);
+  }
+  .dv-inner {
+    padding: 20px 6px;
+  }
+  .dv-long,
+  .dv-short button::before {
+    height: 28px;
+  }
+  .dv-switch {
+    padding-bottom: 6px;
+  }
+}
+@container (max-width:345px) {
+  .dv-figure .dv-switch:has(button:nth-child(4)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container (max-width:480px) {
+  .dv-mcp,
+  .dv-pressure {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .dv-mcp {
+    padding-right: 32px;
+    position: relative;
+  }
+  .dv-mcp > svg,
+  .dv-pressure > svg,
+  .dv-wire svg {
+    transform: rotate(90deg);
+  }
+  .dv-wire {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+  .dv-node {
+    min-height: 0;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    padding: 12px 16px;
+    gap: 0 14px;
+    text-align: left;
+  }
+  .dv-node svg {
+    grid-row: span 2;
+    margin: 0;
+    align-self: center;
+  }
+  .dv-mcp .dv-return,
+  .dv-release .dv-return {
+    position: absolute;
+    height: auto;
+    right: 0;
+    top: 50%;
+    bottom: 12%;
+    width: 25px;
+    margin: 0;
+    border: 1.5px solid;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    grid-column: auto;
+  }
+  .dv-return > svg {
+    transform: none;
+    top: -8px;
+    left: -2px;
+  }
+  .dv-mcp .dv-return > span,
+  .dv-release .dv-return > span {
+    left: 100%;
+    top: 50%;
+    padding: 2px 5px;
+    transform: translate(-50%, -50%);
+    white-space: normal;
+    line-height: 1.1;
+    width: 20px;
+    overflow: hidden;
+    color: transparent;
+  }
+  .dv-return > span::before {
+    content: "↺";
+    color: var(--dv-ember);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+  }
+  .dv-release {
+    grid-template-columns: 1fr;
+    position: relative;
+    width: 84%;
+    margin: auto;
+    gap: 24px;
+  }
+  .dv-release button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .dv-release button > svg {
+    top: auto;
+    bottom: -20px;
+    left: 18px;
+    transform: rotate(90deg);
+  }
+  .dv-release .dv-return {
+    top: 7%;
+    bottom: 7%;
+  }
+  .dv-release .dv-return > span,
+  .dv-mcp .dv-return > span {
+    height: 26px;
+  }
+  .dv-pressure .dv-node {
+    justify-self: center;
+    min-width: 160px;
+  }
+  .dv-stack button {
+    padding: 12px 10px;
+  }
+  .dv-stack button svg:last-child {
+    display: none;
+  }
+  .dv-stack button {
+    grid-template-columns: auto 1fr auto;
+  }
+  .dv-stack span {
+    max-width: 52px;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dv-mcp .dv-node,
+  .dv-pressure .dv-node,
+  .dv-inner,
+  .dv-release button[aria-pressed="true"] span {
+    animation: dv-signal 0.6s ease-out;
+  }
+  .dv-mcp .dv-node:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .dv-mcp .dv-node:nth-child(5) {
+    animation-delay: 0.36s;
+  }
+}
+@keyframes dv-signal {
+  from {
+    border-color: var(--dv-ember);
+    box-shadow: 0 0 0 4px #ff501d35;
+  }
+}

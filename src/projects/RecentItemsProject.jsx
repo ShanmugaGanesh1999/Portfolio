@@ -37,16 +37,18 @@ function DataModelTabs() {
                 ? "border-current text-text bg-border/20"
                 : "border-transparent text-comment hover:text-text"
             }`}
-            style={active === tab.key ? { color: `var(--color-${tab.color})` } : {}}
+            style={
+              active === tab.key ? { color: `var(--color-${tab.color})` } : {}
+            }
           >
             <Icon name={tab.icon} size="text-[14px]" />
             {tab.label}
           </button>
         ))}
       </div>
-      <pre className="p-3 text-xs leading-relaxed overflow-x-auto bg-sidebar/20">
-        <code className="text-text">{DATA_MODEL[active]}</code>
-      </pre>
+      <CodeBlock lang={active === "postgres" ? "SQL" : "Schema"}>
+        {DATA_MODEL[active]}
+      </CodeBlock>
     </div>
   );
 }
@@ -54,148 +56,85 @@ function DataModelTabs() {
 // ──────────────────────────────────────
 // RecentItemsProject — Full project page
 // ──────────────────────────────────────
-export default function RecentItemsProject({ onBack }) {
-  const [activeTab, setActiveTab] = useState("hld");
-
-  const tabs = [
-    { key: "hld", label: "System Design (HLD)", icon: "architecture", color: "accent" },
-    { key: "lld", label: "Low-Level Design (LLD)", icon: "code", color: "func" },
-  ];
-
+export default function RecentItemsProject({ lowLevel = false }) {
+  if (lowLevel) return <RecentItemsLLD />;
   return (
-    <div className="space-y-6 sm:space-y-10">
-      {/* Breadcrumb bar */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-3 -mt-2">
-        <button
-          onClick={onBack}
-          className="flex items-center gap-1 text-comment hover:text-text transition-colors text-xs group"
-        >
-          <Icon name="arrow_back" size="text-sm" className="group-hover:-translate-x-0.5 transition-transform" />
-          <span>portfolio/</span>
-        </button>
-        <div className="w-px h-4 bg-border" />
-        <span className="text-xs text-comment">projects/</span>
-        <span className="text-xs text-accent font-bold">recent-items-system.md</span>
-        <div className="ml-auto flex items-center gap-2">
-          {PROJECT_META.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs font-bold px-1.5 py-0.5 border border-border text-comment hidden sm:inline"
-            >
-              {tag}
-            </span>
-          ))}
-          <span className="text-xs text-success font-bold border border-success/30 px-1.5 py-0.5 rounded">
-            {PROJECT_META.status}
-          </span>
-        </div>
-      </div>
-
-      {/* Title block */}
-      <div className="space-y-3">
-        <div className="text-xs text-comment tracking-widest uppercase">
-          {PROJECT_META.company} · {PROJECT_META.role} · {PROJECT_META.period}
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-keyword leading-tight">
-          # {PROJECT_META.title}
-        </h1>
-        <p className="text-sm text-comment leading-relaxed">
-          A deep dive into the architecture I designed and built at Zoho for the CRM Recent Items feature —
-          tracking user activity across 500K DAU with sub-100ms dropdown retrieval via Redis Sorted Sets and Kafka-driven async writes.
-        </p>
-      </div>
-
-      {/* ─── HLD / LLD Tab Switcher ─── */}
-      <div className="border border-border rounded-md overflow-hidden">
-        <div className="flex bg-sidebar/60 border-b border-border overflow-x-auto">
-          {tabs.map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 transition-all ${
-                activeTab === tab.key
-                  ? "border-current text-text bg-border/20"
-                  : "border-transparent text-comment hover:text-text hover:bg-border/10"
-              }`}
-              style={
-                activeTab === tab.key
-                  ? { color: `var(--color-${tab.color})` }
-                  : {}
-              }
-            >
-              <Icon name={tab.icon} size="text-base" />
-              {tab.label}
-            </button>
-          ))}
-        </div>
-        <div className="px-1 py-2 text-[10px] text-comment flex items-center gap-2">
-          <Icon name="info" size="text-[12px]" className="text-comment/60" />
-          {activeTab === "hld"
-            ? "High-level system architecture with data flow, APIs, and activity consumer deep dive"
-            : "Class-level design with Java 17 records, Redis cache patterns, and complexity analysis"}
-        </div>
-      </div>
-
-      {/* ─── Tab Content ─── */}
-      {activeTab === "lld" ? (
-        <RecentItemsLLD />
-      ) : (
-        <>
-      {/* ── 1. Requirements ── */}
-      <Section id="requirements" command="cat requirements.spec" defaultOpen={true}>
+    <div className="design-body">
+      <Section id="architecture" title="System architecture">
+        <DiagramView
+          technologies={PROJECT_META.tags}
+          interactive={<RecentItemsDiagram />}
+          staticSrc="/recent_items.png"
+          staticAlt="Recent Items System Architecture"
+        />
+      </Section>
+      <Section id="requirements" title="Requirements">
         <div className="space-y-4">
-          <h3 className="text-sm text-variable font-bold">Functional Requirements</h3>
+          <h3 className="text-sm text-variable font-bold">
+            Functional Requirements
+          </h3>
           <div className="space-y-2">
             {REQUIREMENTS.functional.map((req, i) => (
-              <div key={i} className="border border-border rounded-md p-3 sm:p-4 bg-sidebar/20">
+              <div
+                key={i}
+                className="border border-border rounded-md p-3 sm:p-4 bg-sidebar/20"
+              >
                 <div className="flex items-start gap-2">
-                  <span className="text-success text-xs font-bold shrink-0">[{i + 1}]</span>
+                  <span className="text-success text-xs font-bold shrink-0">
+                    [{i + 1}]
+                  </span>
                   <div>
-                    <span className="text-accent text-xs font-bold">{req.title}</span>
-                    <p className="text-xs text-comment mt-1 leading-relaxed">{req.detail}</p>
+                    <span className="text-accent text-xs font-bold">
+                      {req.title}
+                    </span>
+                    <p className="text-xs text-comment mt-1 leading-relaxed">
+                      {req.detail}
+                    </p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm text-variable font-bold pt-2">Non-Functional Requirements</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            Non-Functional Requirements
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {REQUIREMENTS.nonFunctional.map((nfr) => (
-              <div key={nfr.label} className="border border-border rounded-md p-3 sm:p-4 bg-sidebar/20">
-                <div className="text-xs text-keyword font-bold mb-1">{nfr.label}</div>
-                <p className="text-xs text-comment leading-relaxed">{nfr.value}</p>
+              <div
+                key={nfr.label}
+                className="border border-border rounded-md p-3 sm:p-4 bg-sidebar/20"
+              >
+                <div className="text-xs text-keyword font-bold mb-1">
+                  {nfr.label}
+                </div>
+                <p className="text-xs text-comment leading-relaxed">
+                  {nfr.value}
+                </p>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm text-variable font-bold pt-2">Scale Estimates</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            Scale Estimates
+          </h3>
           <CodeBlock lang="CALC" title="Back-of-the-envelope estimates">
             {REQUIREMENTS.scaleEstimates}
           </CodeBlock>
         </div>
       </Section>
-
-      {/* ── 2. Architecture Diagram ── */}
-      <Section id="architecture" command="./render_architecture.sh --interactive" defaultOpen={true}>
-        <DiagramView
-          interactive={<RecentItemsDiagram />}
-          staticSrc="/recent_items.png"
-          staticAlt="Recent Items System Architecture"
-        />
-      </Section>
-
-      {/* ── 3. API & Data Model ── */}
-      <Section id="api" command="cat api_spec.yaml" defaultOpen={true}>
+      <Section id="api" title="API & data model">
         <div className="space-y-4">
           {APIS.map((api) => (
             <div key={api.title} className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className={`text-xs font-bold px-2 py-0.5 rounded ${
-                  api.method === "POST"
-                    ? "bg-success/15 text-success border border-success/30"
-                    : "bg-accent/15 text-accent border border-accent/30"
-                }`}>
+                <span
+                  className={`text-xs font-bold px-2 py-0.5 rounded ${
+                    api.method === "POST"
+                      ? "bg-success/15 text-success border border-success/30"
+                      : "bg-accent/15 text-accent border border-accent/30"
+                  }`}
+                >
                   {api.method}
                 </span>
                 <span className="text-xs text-text font-bold">{api.title}</span>
@@ -205,9 +144,13 @@ export default function RecentItemsProject({ onBack }) {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {api.request && (
-                  <CodeBlock lang="JSON" title="Request">{api.request}</CodeBlock>
+                  <CodeBlock lang="JSON" title="Request">
+                    {api.request}
+                  </CodeBlock>
                 )}
-                <CodeBlock lang="JSON" title="Response">{api.response}</CodeBlock>
+                <CodeBlock lang="JSON" title="Response">
+                  {api.response}
+                </CodeBlock>
               </div>
             </div>
           ))}
@@ -217,25 +160,32 @@ export default function RecentItemsProject({ onBack }) {
 
           <div className="border-l-2 border-accent/40 pl-3 mt-3">
             <p className="text-xs text-comment leading-relaxed italic">
-              <span className="text-accent font-bold not-italic">DB Choice:</span>{" "}
-              PostgreSQL with hash partitioning chosen because (1) query pattern is simple key-based lookups by user_id,
-              (2) need strong consistency for user&apos;s own activity view, (3) 2GB active dataset fits in memory with indexes,
-              (4) relational joins may be needed for user profile enrichment. Redis Sorted Sets provide O(log N) inserts
-              and O(1) range queries for the read-heavy access pattern.
+              <span className="text-accent font-bold not-italic">
+                DB Choice:
+              </span>{" "}
+              PostgreSQL with hash partitioning chosen because (1) query pattern
+              is simple key-based lookups by user_id, (2) need strong
+              consistency for user&apos;s own activity view, (3) 2GB active
+              dataset fits in memory with indexes, (4) relational joins may be
+              needed for user profile enrichment. Redis Sorted Sets provide
+              O(log N) inserts and O(1) range queries for the read-heavy access
+              pattern.
             </p>
           </div>
         </div>
       </Section>
-
-      {/* ── 4. Activity Consumer Deep Dive ── */}
-      <Section id="consumer" command="cat activity_consumer.py --annotated" defaultOpen={true}>
+      <Section id="consumer" title="Activity consumer">
         <div className="space-y-4">
           <div className="border border-border rounded-md bg-sidebar/20 p-3 space-y-2">
-            <h4 className="text-xs text-func font-bold">Why This Component is Critical</h4>
+            <h4 className="text-xs text-func font-bold">
+              Why This Component is Critical
+            </h4>
             <p className="text-xs text-comment leading-relaxed">
-              The Activity Consumer is the bottleneck between high-velocity write traffic (870 writes/sec peak)
-              and cache consistency. It must deduplicate rapid repeated actions, maintain exactly 20 items per user
-              in Redis, handle backpressure if PostgreSQL slows down, and guarantee eventual consistency between DB and cache.
+              The Activity Consumer is the bottleneck between high-velocity
+              write traffic (870 writes/sec peak) and cache consistency. It must
+              deduplicate rapid repeated actions, maintain exactly 20 items per
+              user in Redis, handle backpressure if PostgreSQL slows down, and
+              guarantee eventual consistency between DB and cache.
             </p>
           </div>
 
@@ -253,7 +203,9 @@ export default function RecentItemsProject({ onBack }) {
                   <span className="px-2 py-0.5 rounded border border-border text-comment bg-border/20">
                     {step}
                   </span>
-                  {i < arr.length - 1 && <span className="text-success">→</span>}
+                  {i < arr.length - 1 && (
+                    <span className="text-success">→</span>
+                  )}
                 </span>
               ))}
             </div>
@@ -263,14 +215,29 @@ export default function RecentItemsProject({ onBack }) {
             <h4 className="text-xs text-func font-bold">Scaling Strategy</h4>
             <ul className="text-xs text-comment leading-relaxed space-y-1">
               {[
-                ["Kafka Partitioning", "Partition by user_id hash → guarantees all activities for a user go to same consumer (in-order processing)"],
-                ["Consumer Group", "Run 10 consumer instances (matches Kafka partition count) → 870/10 = 87 writes/sec per consumer"],
-                ["Batch Processing", "100ms window + deduplication reduces DB writes by ~60% (user clicks 'Save' 3 times → 1 DB write)"],
-                ["Redis Pipelining", "50 Redis commands in 1 network round trip → 5x throughput vs. sequential commands"],
+                [
+                  "Kafka Partitioning",
+                  "Partition by user_id hash → guarantees all activities for a user go to same consumer (in-order processing)",
+                ],
+                [
+                  "Consumer Group",
+                  "Run 10 consumer instances (matches Kafka partition count) → 870/10 = 87 writes/sec per consumer",
+                ],
+                [
+                  "Batch Processing",
+                  "100ms window + deduplication reduces DB writes by ~60% (user clicks 'Save' 3 times → 1 DB write)",
+                ],
+                [
+                  "Redis Pipelining",
+                  "50 Redis commands in 1 network round trip → 5x throughput vs. sequential commands",
+                ],
               ].map(([label, desc]) => (
                 <li key={label} className="flex gap-2">
                   <span className="text-accent shrink-0">▸</span>
-                  <span><span className="text-variable font-bold">{label}:</span> {desc}</span>
+                  <span>
+                    <span className="text-variable font-bold">{label}:</span>{" "}
+                    {desc}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -280,23 +247,30 @@ export default function RecentItemsProject({ onBack }) {
             {CONSUMER_PSEUDOCODE}
           </CodeBlock>
 
-          <h3 className="text-sm text-variable font-bold pt-2">Key Optimizations</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            Key Optimizations
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {OPTIMIZATIONS.map((opt) => (
-              <div key={opt.title} className="border border-border rounded-md p-4 bg-sidebar/20 flex gap-3">
+              <div
+                key={opt.title}
+                className="border border-border rounded-md p-4 bg-sidebar/20 flex gap-3"
+              >
                 <span className="text-lg shrink-0">{opt.icon}</span>
                 <div>
-                  <div className="text-xs text-accent font-bold">{opt.title}</div>
-                  <p className="text-xs text-comment mt-1 leading-relaxed">{opt.detail}</p>
+                  <div className="text-xs text-accent font-bold">
+                    {opt.title}
+                  </div>
+                  <p className="text-xs text-comment mt-1 leading-relaxed">
+                    {opt.detail}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </Section>
-
-      {/* ── 5. Bottlenecks & Trade-offs ── */}
-      <Section id="tradeoffs" command="cat postmortem_notes.md" defaultOpen={true}>
+      <Section id="tradeoffs" title="Trade-offs">
         <div className="space-y-4">
           <div className="border border-keyword/30 rounded-md p-4 bg-keyword/5 space-y-2">
             <h4 className="text-xs text-keyword font-bold">
@@ -305,7 +279,9 @@ export default function RecentItemsProject({ onBack }) {
             <p className="text-xs text-comment leading-relaxed">
               {BOTTLENECKS.spof.problem}
             </p>
-            <div className="text-xs text-variable font-bold pt-1">Mitigations:</div>
+            <div className="text-xs text-variable font-bold pt-1">
+              Mitigations:
+            </div>
             <ul className="text-xs text-comment leading-relaxed space-y-1">
               {BOTTLENECKS.spof.mitigations.map((m, i) => (
                 <li key={i} className="flex gap-2">
@@ -333,36 +309,18 @@ export default function RecentItemsProject({ onBack }) {
             </ol>
             <div className="border-l-2 border-keyword/40 pl-3 mt-2">
               <p className="text-xs text-comment italic">
-                <span className="text-keyword font-bold not-italic">Rejected Alternative:</span>{" "}
+                <span className="text-keyword font-bold not-italic">
+                  Rejected Alternative:
+                </span>{" "}
                 {BOTTLENECKS.tradeoff.rejected}
               </p>
             </div>
           </div>
         </div>
       </Section>
-
-      {/* ── Summary ── */}
-      <div className="border-t border-border pt-6 space-y-3">
-        <div className="text-lg font-bold">
-          <span className="text-success">➜</span> echo $CONCLUSION
-        </div>
-        <div className="border-l-4 border-success/40 pl-4">
-          <p className="text-xs text-comment leading-relaxed">{SUMMARY}</p>
-        </div>
-      </div>
-        </>
-      )}
-
-      {/* Back button footer */}
-      <div className="pb-8">
-        <button
-          onClick={onBack}
-          className="flex items-center gap-2 text-xs text-comment hover:text-accent transition-colors group"
-        >
-          <Icon name="arrow_back" size="text-sm" className="group-hover:-translate-x-1 transition-transform" />
-          cd ../portfolio
-        </button>
-      </div>
+      <Section id="summary" title="Summary">
+        <p>{SUMMARY}</p>
+      </Section>
     </div>
   );
 }

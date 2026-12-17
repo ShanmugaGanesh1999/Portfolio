@@ -25,12 +25,5 @@ const data = {
 };
 
 export default function MLLeadScoringLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "scoring_result.py": "variable",
-    "feature_store.py": "success",
-    "scoring_engine.py": "keyword",
-    "allocation_engine.py": "func",
-    "training_pipeline.py": "accent",
-    "demo.py": "string",
-  }} />;
+  return <GenericLLD data={data} />;
 }

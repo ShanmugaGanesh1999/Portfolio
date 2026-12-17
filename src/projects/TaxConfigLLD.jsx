@@ -25,13 +25,7 @@ const data = {
 };
 
 export default function TaxConfigLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "Tax.java": "accent",
-    "LineItem.java": "variable",
-    "TaxConfigSnapshot.java": "comment",
-    "TaxCalculationStrategy.java": "success",
-    "TaxConfigurationService.java": "func",
-    "Demo.java": "string",
-  }}
-  entitiesCols="sm:grid-cols-2 lg:grid-cols-4" />;
+  return (
+    <GenericLLD data={data} entitiesCols="sm:grid-cols-2 lg:grid-cols-4" />
+  );
 }

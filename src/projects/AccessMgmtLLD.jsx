@@ -25,13 +25,5 @@ const data = {
 };
 
 export default function AccessMgmtLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "User.java": "accent",
-    "AuthToken.java": "variable",
-    "AccessPolicy.java": "keyword",
-    "AuthorizationDecision.java": "success",
-    "OAuth2TokenManager.java": "func",
-    "PolicyDecisionPoint.java": "comment",
-    "Demo.java": "string",
-  }} />;
+  return <GenericLLD data={data} />;
 }

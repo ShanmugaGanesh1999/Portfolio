@@ -506,4 +506,4 @@ export const BOTTLENECKS = {
 };
 
 export const SUMMARY =
-  "The Java NIO Custom Validation Rules system processed 1.47+M records per day for CRM record creation and edit flows. Non-blocking validation supported high-throughput execution. The architecture diagrams, Python examples, and capacity estimates on this page illustrate the design, rather than measured production benchmarks.";
+  "The Java NIO Custom Validation Rules system checked records during CRM record creation and edit flows. Non-blocking validation supported high-throughput execution. The architecture diagrams, Python examples, and capacity estimates on this page illustrate the design, rather than measured production benchmarks.";

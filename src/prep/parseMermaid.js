@@ -128,7 +128,7 @@ export function parseMermaid(raw) {
     warnings.push("Cycle detected — cyclic nodes are drawn in the top row and may overlap.");
   }
 
-  const nodes = layoutNodes(Array.from(nodesMap.values()), edges, subgraphs);
+  const nodes = layoutNodes(Array.from(nodesMap.values()), edges);
   return { nodes, edges, subgraphs, warnings };
 }
 
@@ -194,7 +194,7 @@ function ensureNode(map, id) {
 function tryParseNode(line) {
   // Match ID followed by bracket group — greedy to the end of line
   // Supports: [  [(  ([  [[  {{  >  ((  as opening delimiters
-  const m = line.match(/^([A-Za-z_]\w*)\s*([\[\(\{>][\[\(\{]?.+[\]\)\}][\]\)\}]?)\s*$/);
+  const m = line.match(/^([A-Za-z_]\w*)\s*([[({>][[({]?.+[\])}][\])}]?)\s*$/);
   if (!m) return null;
   return extractNodeLabel(m[1], m[2]);
 }
@@ -231,8 +231,8 @@ function extractNodeLabel(id, bracketExpr) {
 
   // Strip outermost brackets (including > for flag shape)
   let inner = bracketExpr
-    .replace(/^[\[\(\{>]+/, "")
-    .replace(/[\]\)\}]+$/, "")
+    .replace(/^[[({>]+/, "")
+    .replace(/[\])}]+$/, "")
     .trim();
 
   const parts = inner.split(/<br\s*\/?>/i);
@@ -289,7 +289,7 @@ function tryParseEdges(line) {
     // Must match ID, then optionally bracket-content
     // Supports: [  [(  ([  [[  {{  >  ((  as opening delimiters
     const nodeMatch = line.slice(pos).match(
-      /^([A-Za-z_]\w*)([\[\(\{>][\[\(\{]?(?:[^\]\)\}]|<br\s*\/?>)*[\]\)\}][\]\)\}]?)?/
+      /^([A-Za-z_]\w*)([[({>][[({]?(?:[^\])}]|<br\s*\/?>)*[\])}][\])}]?)?/
     );
     if (nodeMatch && nodeMatch[0].length > 0) {
       tokens.push({ type: "node", id: nodeMatch[1] });
@@ -331,7 +331,7 @@ function tryParseEdges(line) {
 // ══════════════════════════════════════
 // Layout — topological-level assignment + centred rows
 // ══════════════════════════════════════
-function layoutNodes(nodes, edges, subgraphs) {
+function layoutNodes(nodes, edges) {
   if (nodes.length === 0) return nodes;
 
   const W = 155;   // node width

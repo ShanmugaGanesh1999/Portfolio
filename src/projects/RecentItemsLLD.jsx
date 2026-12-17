@@ -25,13 +25,5 @@ const data = {
 };
 
 export default function RecentItemsLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "RecentItem.java": "accent",
-    "ModuleType.java": "success",
-    "RecentItemsRepository.java": "variable",
-    "RecentItemsCache.java": "keyword",
-    "RecentItemsService.java": "func",
-    "Demo.java": "string",
-  }}
-  entitiesCols="sm:grid-cols-3" />;
+  return <GenericLLD data={data} entitiesCols="sm:grid-cols-3" />;
 }

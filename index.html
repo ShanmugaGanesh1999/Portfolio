@@ -1,35 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Apply the saved theme + shell before first paint (no flash).
-         Claude Code terminal is the default shell. -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("sg-theme");
-          if (t !== "light" && t !== "dark") t = "dark";
-        } catch (e) {
-          t = "dark";
-        }
-        document.documentElement.setAttribute("data-theme", t);
-        try {
-          var s = localStorage.getItem("sg-shell");
-          if (s !== "vscode" && s !== "claude") s = "claude";
-        } catch (e) {
-          s = "claude";
-        }
-        document.documentElement.setAttribute("data-shell", s);
-      })();
-    </script>
-    
     <!-- Primary Meta Tags -->
     <title>Shanmuga Ganesh | Senior Full-Stack AI and Data Engineer | AI, Data & Cloud Systems</title>
     <meta name="title" content="Shanmuga Ganesh | Senior Full-Stack AI and Data Engineer | AI, Data & Cloud Systems" />
-    <meta name="description" content="Senior Full-Stack AI and Data Engineer with 8+ years building enterprise, fintech, healthcare, and AI platforms. Expertise in Java, Python, PySpark, Databricks, entity resolution, MDM, React, Next.js, and AWS." />
-    <meta name="keywords" content="Senior Full-Stack AI and Data Engineer, Full Stack Software Engineer, Java Developer, Python Developer, React Developer, Next.js Developer, Angular Developer, AWS, Azure, Databricks, PySpark, Delta Lake, Entity Resolution, Master Data Management, Data Quality, Generative AI, RAG, LLM Workflows, Microsoft Entra ID, Backend APIs, Cloud Systems, Real Time Data Pipelines, GraphQL, Cleveland OH" />
+    <meta name="description" content="Senior Full-Stack AI and Data Engineer with 8+ years building enterprise, fintech, healthcare, and AI platforms. Projects in AI agents, multi-agent orchestration, retrieval, medical imaging and data engineering." />
+    <meta name="keywords" content="Senior Full-Stack AI and Data Engineer, Full Stack Software Engineer, Java Developer, Python Developer, React Developer, Next.js Developer, Angular Developer, AWS, Azure, Databricks, PySpark, Delta Lake, Entity Resolution, Master Data Management, Data Quality, Generative AI, AI agents, multi-agent orchestration, Claude Code, Codex, RAG, LLM Workflows, Microsoft Entra ID, Backend APIs, Cloud Systems, Real Time Data Pipelines, GraphQL, Cleveland OH" />
     <meta name="author" content="Shanmuga Ganesh" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://shanmugaganesh.dev/" />
@@ -38,7 +17,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shanmugaganesh.dev/" />
     <meta property="og:title" content="Shanmuga Ganesh | Senior Full-Stack AI and Data Engineer" />
-    <meta property="og:description" content="Senior Full-Stack AI and Data Engineer with 8+ years building enterprise, fintech, healthcare, and AI platforms. Expertise in Java, Python, PySpark, Databricks, entity resolution, MDM, React, Next.js, and AWS." />
+    <meta property="og:description" content="Senior Full-Stack AI and Data Engineer with 8+ years building enterprise, fintech, healthcare, and AI platforms. Projects in AI agents, multi-agent orchestration, retrieval, medical imaging and data engineering." />
     <meta property="og:image" content="https://shanmugaganesh.dev/og-image.png" />
     <meta property="og:site_name" content="Shanmuga Ganesh Portfolio" />
     <meta property="og:locale" content="en_US" />
@@ -47,11 +26,11 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://shanmugaganesh.dev/" />
     <meta property="twitter:title" content="Shanmuga Ganesh | Senior Full-Stack AI and Data Engineer" />
-    <meta property="twitter:description" content="Senior Full-Stack AI and Data Engineer with 8+ years building enterprise, fintech, healthcare, and AI platforms. Expertise in Java, Python, PySpark, Databricks, entity resolution, MDM, React, Next.js, and AWS." />
+    <meta property="twitter:description" content="Senior Full-Stack AI and Data Engineer with 8+ years building enterprise, fintech, healthcare, and AI platforms. Projects in AI agents, multi-agent orchestration, retrieval, medical imaging and data engineering." />
     <meta property="twitter:image" content="https://shanmugaganesh.dev/og-image.png" />
     
     <!-- Additional SEO -->
-    <meta name="theme-color" content="#181818" />
+    <meta name="theme-color" content="#f8f8f6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     
@@ -68,10 +47,10 @@
         "@type": "Organization",
         "name": "Sherwin-Williams"
       },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Case Western Reserve University"
-      },
+      "alumniOf": [
+        { "@type": "EducationalOrganization", "name": "Case Western Reserve University" },
+        { "@type": "EducationalOrganization", "name": "Anna University" }
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Cleveland",
@@ -110,7 +89,7 @@
         "RAG",
         "Prompt Engineering",
         "Microsoft Entra ID",
-        "AI Assisted Data Workflows",
+        "AI Assisted Data Workflows", "AI agents", "Multi-agent orchestration", "AI-assisted development",
         "Microbiome Analytics",
         "Backend APIs",
         "Cloud Systems",
@@ -128,10 +107,6 @@
     }
     </script>
     
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

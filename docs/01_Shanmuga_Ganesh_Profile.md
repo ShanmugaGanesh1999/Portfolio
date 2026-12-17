@@ -5,7 +5,7 @@ Senior Full-Stack AI and Data Engineer
 ## Contact
 
 - Email: 1999ganesh2@gmail.com
-- Phone: 216-466-6648
+- Phone: +1 216-466-6648
 - Location: Cleveland, OH
 - LinkedIn: https://linkedin.com/in/shanmuga-ganesh
 - Website: https://shanmugaganesh.dev
@@ -25,10 +25,20 @@ I built a security master for fintech market data and clinical research pipeline
 - Degree: Master's in Computer Science
 - Institution: Case Western Reserve University
 - Location: Cleveland, OH
-- Year: 2025
 - GPA: 3.78
 
+- Degree: Bachelor's in Information Technology
+- Institution: Anna University
+- Location: Chennai
+- GPA: 3.45
+
 ## Technical skills
+
+### AI engineering and AI-assisted development
+
+- AI agents, multi-agent orchestration, AI code review, tool calling and human approval
+- LangGraph, MCP, hybrid RAG, LLM evaluation, Amazon Bedrock, OpenSearch and Azure OpenAI
+- Claude Code, OpenAI Codex and GitHub Copilot
 
 ### Languages
 
@@ -39,14 +49,16 @@ I built a security master for fintech market data and clinical research pipeline
 
 ### Frontend
 
-- React / Next.js
-- Angular
-- HTML5 / CSS3
+- React, HTML5, CSS3, JavaScript and TypeScript
+
+### Frameworks
+
+- Next.js, Angular, Tailwind CSS, Spring Boot, Django REST, FastAPI and Express
 
 ### Backend And APIs
 
-- Spring Boot / Spring Security / Hibernate
-- Django REST / FastAPI / Node.js / Celery
+- Spring Security / Hibernate
+- Node.js / Celery
 - REST / GraphQL / WebSockets / API Versioning
 - Prisma / Drizzle ORM
 
@@ -73,7 +85,7 @@ I built a security master for fintech market data and clinical research pipeline
 
 ### AI And ML
 
-- PyTorch / CUDA / scikit-learn
+- PyTorch / scikit-learn
 - GPT / BERT / RAG / LLM Workflows
 - Prompt Engineering / OpenAI APIs
 - ML Pipelines / Anomaly Detection
@@ -93,7 +105,7 @@ I built a security master for fintech market data and clinical research pipeline
 
 ### Tools
 
-- Git / GitHub Copilot / Claude / OpenAI Codex
+- Git
 - SonarQube / SonarCloud
 - ServiceNow / Jira
 

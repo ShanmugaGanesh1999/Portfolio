@@ -80,6 +80,16 @@ function DiagramNode({ node, isSelected, isHighlighted, isDimmed, onClick, label
 
   return (
     <g
+      tabIndex={0}
+      role="button"
+      aria-label={node.label}
+      aria-pressed={isSelected}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick(node);
+        }
+      }}
       onClick={(e) => {
         e.stopPropagation();
         onClick(node);
@@ -174,6 +184,7 @@ export default function DiagramCanvas({
   // ── Zoom (wheel, non-passive so we can preventDefault) ──
   const handleWheel = useCallback(
     (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const delta = e.deltaY > 0 ? -0.08 : 0.08;
       setTransform((prev) => ({
@@ -465,7 +476,7 @@ export default function DiagramCanvas({
       )}
 
       <p className="text-[10px] text-comment/50 text-center">
-        scroll to zoom · drag to pan · click a component to inspect · use flow
+        Ctrl + scroll to zoom · drag to pan · click a component to inspect · use flow
         buttons to trace data paths
       </p>
     </div>

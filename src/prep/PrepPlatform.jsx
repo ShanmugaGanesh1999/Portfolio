@@ -1,10 +1,10 @@
-import { useState, useEffect, useRef, useMemo, useCallback } from "react";
-import ReactMarkdown from "react-markdown";
+import { useState, useEffect, useMemo } from "react";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
 import "highlight.js/styles/github-dark-dimmed.min.css";
-import { Icon } from "../components/ui";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import SystemDesignDiagram from "./SystemDesignDiagram";
 
 // ──────────────────────────────────────────────────
@@ -17,7 +17,11 @@ function flattenCourseFiles(course) {
 
   // Root files (README, CHEATSHEET)
   for (const rf of course.rootFiles || []) {
-    list.push({ filePath: rf.file, label: rf.label, sectionLabel: course.title });
+    list.push({
+      filePath: rf.file,
+      label: rf.label,
+      sectionLabel: course.title,
+    });
   }
 
   // Sections
@@ -52,7 +56,8 @@ function flattenCourseFiles(course) {
 // Strip in-markdown navigation sections that are
 // now handled by the UI prev/next buttons
 // ──────────────────────────────────────────────────
-const NAV_SECTION_RE = /\n---\s*\n+## (?:📖 Next Steps|📚 Navigation|➡️ Next)[\s\S]*$/;
+const NAV_SECTION_RE =
+  /\n---\s*\n+## (?:📖 Next Steps|📚 Navigation|➡️ Next)[\s\S]*$/;
 
 function stripNavSection(md) {
   return md.replace(NAV_SECTION_RE, "\n");
@@ -66,7 +71,7 @@ function stripNavSection(md) {
 const MERMAID_FENCE = /```mermaid\s*\n([\s\S]*?)```/g;
 
 function splitMermaid(md) {
-  const parts = [];     // { type: 'md' | 'mermaid', content: string }
+  const parts = []; // { type: 'md' | 'mermaid', content: string }
   let lastIndex = 0;
   let m;
   MERMAID_FENCE.lastIndex = 0;
@@ -90,55 +95,35 @@ function splitMermaid(md) {
 // ──────────────────────────────────────────────────
 const mdComponents = {
   // ── Headings ──────────────────────────────────
-  h1: ({ children }) => (
-    <h1 className="md-h1">{children}</h1>
-  ),
-  h2: ({ children }) => (
-    <h2 className="md-h2">{children}</h2>
-  ),
-  h3: ({ children }) => (
-    <h3 className="md-h3">{children}</h3>
-  ),
-  h4: ({ children }) => (
-    <h4 className="md-h4">{children}</h4>
-  ),
-  h5: ({ children }) => (
-    <h5 className="md-h5">{children}</h5>
-  ),
+  h1: ({ children }) => <h1 className="md-h1">{children}</h1>,
+  h2: ({ children }) => <h2 className="md-h2">{children}</h2>,
+  h3: ({ children }) => <h3 className="md-h3">{children}</h3>,
+  h4: ({ children }) => <h4 className="md-h4">{children}</h4>,
+  h5: ({ children }) => <h5 className="md-h5">{children}</h5>,
 
   // ── Block elements ────────────────────────────
-  p: ({ children }) => (
-    <p className="md-p">{children}</p>
-  ),
+  p: ({ children }) => <p className="md-p">{children}</p>,
   blockquote: ({ children }) => (
     <blockquote className="md-blockquote">{children}</blockquote>
   ),
   hr: () => <hr className="md-hr" />,
 
   // ── Lists ─────────────────────────────────────
-  ul: ({ children }) => (
-    <ul className="md-ul">{children}</ul>
-  ),
-  ol: ({ children }) => (
-    <ol className="md-ol">{children}</ol>
-  ),
-  li: ({ children }) => (
-    <li className="md-li">{children}</li>
-  ),
+  ul: ({ children }) => <ul className="md-ul">{children}</ul>,
+  ol: ({ children }) => <ol className="md-ol">{children}</ol>,
+  li: ({ children }) => <li className="md-li">{children}</li>,
 
   // ── Code ──────────────────────────────────────
   // rehype-highlight wraps code in <pre><code class="hljs language-xxx">
   // We style <pre> as the outer container and let hljs handle <code> internals.
-  pre: ({ children }) => (
-    <div className="md-code-block">{children}</div>
-  ),
+  pre: ({ children }) => <div className="md-code-block">{children}</div>,
   code: ({ className, children, ...props }) => {
     // Inline code — no className from rehype-highlight
-    const isBlock = className && (className.includes("hljs") || className.includes("language-"));
+    const isBlock =
+      className &&
+      (className.includes("hljs") || className.includes("language-"));
     if (!isBlock) {
-      return (
-        <code className="md-inline-code">{children}</code>
-      );
+      return <code className="md-inline-code">{children}</code>;
     }
     // Block code — rendered inside <pre> by markdown parser.
     // rehype-highlight adds hljs classes + colored spans.
@@ -155,21 +140,11 @@ const mdComponents = {
       <table className="md-table">{children}</table>
     </div>
   ),
-  thead: ({ children }) => (
-    <thead className="md-thead">{children}</thead>
-  ),
-  tbody: ({ children }) => (
-    <tbody>{children}</tbody>
-  ),
-  tr: ({ children }) => (
-    <tr className="md-tr">{children}</tr>
-  ),
-  th: ({ children }) => (
-    <th className="md-th">{children}</th>
-  ),
-  td: ({ children }) => (
-    <td className="md-td">{children}</td>
-  ),
+  thead: ({ children }) => <thead className="md-thead">{children}</thead>,
+  tbody: ({ children }) => <tbody>{children}</tbody>,
+  tr: ({ children }) => <tr className="md-tr">{children}</tr>,
+  th: ({ children }) => <th className="md-th">{children}</th>,
+  td: ({ children }) => <td className="md-td">{children}</td>,
 
   // ── Inline elements ───────────────────────────
   a: ({ href, children }) => (
@@ -182,15 +157,9 @@ const mdComponents = {
       {children}
     </a>
   ),
-  strong: ({ children }) => (
-    <strong className="md-strong">{children}</strong>
-  ),
-  em: ({ children }) => (
-    <em className="md-em">{children}</em>
-  ),
-  del: ({ children }) => (
-    <del className="md-del">{children}</del>
-  ),
+  strong: ({ children }) => <strong className="md-strong">{children}</strong>,
+  em: ({ children }) => <em className="md-em">{children}</em>,
+  del: ({ children }) => <del className="md-del">{children}</del>,
   img: ({ src, alt }) => (
     <img src={src} alt={alt} className="md-img" loading="lazy" />
   ),
@@ -210,7 +179,7 @@ const mdComponents = {
 // MarkdownWithDiagrams — renders markdown with mermaid
 // blocks replaced by interactive diagrams
 // ──────────────────────────────────────────────────
-function MarkdownWithDiagrams({ markdown }) {
+function MarkdownWithDiagrams({ markdown, resolveLink }) {
   const parts = useMemo(() => splitMermaid(markdown), [markdown]);
 
   return (
@@ -227,10 +196,13 @@ function MarkdownWithDiagrams({ markdown }) {
               [rehypeHighlight, { detect: true, ignoreMissing: true }],
             ]}
             components={mdComponents}
+            urlTransform={(url, key) =>
+              key === "href" ? resolveLink(url) : defaultUrlTransform(url)
+            }
           >
             {part.content}
           </ReactMarkdown>
-        )
+        ),
       )}
     </>
   );
@@ -280,57 +252,44 @@ function filePathLabel(url) {
   return parts.slice(-2).join("/");
 }
 
-/** Static color map — Tailwind can't see interpolated class names. */
-const COURSE_TEXT_COLORS = {
-  success: "text-success",
-  accent: "text-accent",
-  keyword: "text-keyword",
-  variable: "text-variable",
-  func: "text-func",
-};
-
-export default function PrepPlatform({ course, filePath, onBack, onNavigate }) {
+export default function PrepPlatform({ course, filePath }) {
   const [markdown, setMarkdown] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const contentRef = useRef(null);
 
   // ── Flatten course files & compute prev/next ──
   const flatFiles = useMemo(() => flattenCourseFiles(course), [course]);
   const currentIndex = useMemo(
     () => flatFiles.findIndex((f) => f.filePath === filePath),
-    [flatFiles, filePath]
+    [flatFiles, filePath],
   );
   const prevFile = currentIndex > 0 ? flatFiles[currentIndex - 1] : null;
-  const nextFile = currentIndex < flatFiles.length - 1 ? flatFiles[currentIndex + 1] : null;
+  const nextFile =
+    currentIndex < flatFiles.length - 1 ? flatFiles[currentIndex + 1] : null;
 
-  // Navigate to prev/next, scroll to top
-  const goTo = useCallback(
-    (target) => {
-      if (!target) return;
-      onNavigate?.(course.id, target.filePath);
-      // Scroll to top after navigation
-      requestAnimationFrame(() => {
-        const main = document.querySelector("main");
-        if (main) main.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    },
-    [course, onNavigate]
-  );
-
-  // Scroll to top helper function
-  const scrollToTop = () => {
-    const main = document.querySelector('main');
-    if (main) {
-      main.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
+  const root = "/notes/" + course.id + "/";
+  function resolveLink(link) {
+    if (!link || link.startsWith("#") || /^[a-z]+:/i.test(link))
+      return defaultUrlTransform(link);
+    const url = new URL(link, location.origin + root + filePath);
+    if (!url.pathname.startsWith(root)) return undefined;
+    const path = url.pathname
+      .slice(root.length)
+      .replace("01-spotify-wrapped.md", "01-spotify.md");
+    const match =
+      flatFiles.find((f) => f.filePath === path + "README.md") ||
+      flatFiles.find(
+        (f) =>
+          f.filePath === path ||
+          (path.endsWith("/") && f.filePath.startsWith(path)),
+      );
+    return match ? root + match.filePath + url.hash : undefined;
+  }
   // Load markdown whenever course or filePath changes.
   // The synchronous loading transition is intentional: navigating between
   // files must swap to the skeleton immediately, not one render late.
   useEffect(() => {
-    if (!course || !filePath) return;
+    if (!course || !filePath || currentIndex < 0) return;
 
     let cancelled = false;
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -341,12 +300,9 @@ export default function PrepPlatform({ course, filePath, onBack, onNavigate }) {
       .split("/")
       .map(encodeURIComponent)
       .join("/");
-    const encodedFile = filePath
-      .split("/")
-      .map(encodeURIComponent)
-      .join("/");
+    const encodedFile = filePath.split("/").map(encodeURIComponent).join("/");
     // Use Vite's BASE_URL to handle both dev and production base paths
-    const baseUrl = import.meta.env.BASE_URL || '/';
+    const baseUrl = import.meta.env.BASE_URL || "/";
     const url = `${baseUrl}${encodedBase}/${encodedFile}`;
 
     fetchPrepMarkdown(url)
@@ -367,174 +323,46 @@ export default function PrepPlatform({ course, filePath, onBack, onNavigate }) {
     return () => {
       cancelled = true;
     };
-  }, [course, filePath]);
+  }, [course, filePath, currentIndex]);
 
-  // Build breadcrumb from filePath
-  const breadcrumbParts = [
-    { label: "prep", onClick: onBack },
-    {
-      label: course?.id === "dsa" ? "DSA" : "System Design",
-      onClick: () => onNavigate?.(course.id, "README.md"),
-    },
-    ...filePath
-      .split("/")
-      .map((part, i, arr) => ({
-        label: part,
-        isLast: i === arr.length - 1,
-      })),
-  ];
-
+  if (error || currentIndex < 0)
+    return (
+      <a className="inline-link" href={root}>
+        Chapter unavailable. Open course overview <ArrowRight size={17} />
+      </a>
+    );
+  if (loading) return <LoadingSkeleton />;
   return (
-    <div className="min-h-full">
-      {/* Breadcrumb bar */}
-      <div className="sticky top-0 z-10 bg-bg/95 backdrop-blur-sm border-b border-border px-2 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-xs text-comment overflow-x-auto min-w-0">
-          <button
-            onClick={onBack}
-            className="text-comment hover:text-accent transition-colors shrink-0 mr-1"
-          >
-            <Icon name="arrow_back" size="text-base" />
-          </button>
-          {breadcrumbParts.map((part, i) => (
-            <span key={i} className="flex items-center gap-1.5 shrink-0">
-              {i > 0 && (
-                <Icon
-                  name="chevron_right"
-                  size="text-[12px]"
-                  className="text-border"
-                />
-              )}
-              {part.onClick && !part.isLast ? (
-                <button
-                  onClick={part.onClick}
-                  className="hover:text-accent transition-colors"
-                >
-                  {part.label}
-                </button>
-              ) : (
-                <span className={part.isLast ? "text-text/70" : "text-comment"}>
-                  {part.label}
-                </span>
-              )}
+    <>
+      <article className="md-root">
+        <MarkdownWithDiagrams markdown={markdown} resolveLink={resolveLink} />
+      </article>
+      <nav className="page-end" aria-label="Course chapters">
+        {prevFile ? (
+          <a href={root + prevFile.filePath}>
+            <ArrowLeft size={18} />
+            <span>
+              Previous
+              <small>
+                {prevFile.sectionLabel} · {prevFile.label}
+              </small>
             </span>
-          ))}
-        </div>
-        <button
-          onClick={scrollToTop}
-          className="text-comment hover:text-accent transition-colors shrink-0 ml-2"
-          title="Scroll to top"
-        >
-          <Icon name="vertical_align_top" size="text-[14px]" />
-        </button>
-      </div>
-
-      {/* Content */}
-      {loading ? (
-        <LoadingSkeleton />
-      ) : error ? (
-        <div className="p-8 text-center">
-          <Icon
-            name="error_outline"
-            size="text-4xl"
-            className="text-keyword mb-3"
-          />
-          <p className="text-keyword text-sm font-bold mb-1">FILE_NOT_FOUND</p>
-          <p className="text-comment text-xs">{error}</p>
-          <button
-            onClick={() => onNavigate?.(course.id, "README.md")}
-            className="mt-4 text-xs text-accent hover:text-accent/80 underline"
-          >
-            ← Back to README
-          </button>
-        </div>
-      ) : (
-        <div className="max-w-4xl mx-auto px-2 sm:px-4 md:px-8 py-4 sm:py-6" ref={contentRef}>
-          {/* File info bar */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 pb-3 border-b border-border/40 gap-2">
-            <div className="flex items-center gap-2 text-[10px] text-comment">
-              <Icon name="description" size="text-[12px]" />
-              <span className="text-text/60 font-bold truncate max-w-[200px] sm:max-w-none">{filePath}</span>
-            </div>
-            <div className={`text-[10px] font-bold ${COURSE_TEXT_COLORS[course.color] ?? "text-accent"} flex items-center gap-1`}>
-              <Icon name={course.icon} size="text-[12px]" />
-              {course.title}
-            </div>
-          </div>
-
-          {/* Rendered markdown — mermaid blocks extracted and rendered separately */}
-          <article className="md-root">
-            <MarkdownWithDiagrams markdown={markdown} />
-          </article>
-
-          {/* ── Prev / Next Navigation ── */}
-          <div className="mt-12 pt-6 border-t border-border/40">
-            <div className="flex items-stretch justify-between gap-3">
-              {/* Prev button */}
-              {prevFile ? (
-                <button
-                  onClick={() => goTo(prevFile)}
-                  className="group flex-1 max-w-[48%] flex flex-col items-start gap-1 px-4 py-3 rounded-lg border border-border/40 hover:border-accent/50 hover:bg-accent/5 transition-all text-left"
-                >
-                  <span className="text-[10px] uppercase tracking-wider text-comment group-hover:text-accent transition-colors flex items-center gap-1">
-                    <Icon name="arrow_back" size="text-[12px]" />
-                    Previous
-                  </span>
-                  <span className="text-xs font-medium text-text/80 group-hover:text-accent transition-colors line-clamp-1">
-                    {prevFile.label}
-                  </span>
-                  <span className="text-[10px] text-comment/60 line-clamp-1">
-                    {prevFile.sectionLabel}
-                  </span>
-                </button>
-              ) : (
-                <div className="flex-1" />
-              )}
-
-              {/* Next button */}
-              {nextFile ? (
-                <button
-                  onClick={() => goTo(nextFile)}
-                  className="group flex-1 max-w-[48%] flex flex-col items-end gap-1 px-4 py-3 rounded-lg border border-border/40 hover:border-accent/50 hover:bg-accent/5 transition-all text-right"
-                >
-                  <span className="text-[10px] uppercase tracking-wider text-comment group-hover:text-accent transition-colors flex items-center gap-1">
-                    Next
-                    <Icon name="arrow_forward" size="text-[12px]" />
-                  </span>
-                  <span className="text-xs font-medium text-text/80 group-hover:text-accent transition-colors line-clamp-1">
-                    {nextFile.label}
-                  </span>
-                  <span className="text-[10px] text-comment/60 line-clamp-1">
-                    {nextFile.sectionLabel}
-                  </span>
-                </button>
-              ) : (
-                <div className="flex-1" />
-              )}
-            </div>
-
-            {/* Back to portfolio + scroll top */}
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/20">
-              <button
-                onClick={onBack}
-                className="text-[10px] text-comment hover:text-accent transition-colors flex items-center gap-1"
-              >
-                <Icon name="arrow_back" size="text-[12px]" />
-                Back to portfolio
-              </button>
-              <span className="text-[10px] text-comment/40">
-                {currentIndex >= 0 ? `${currentIndex + 1} / ${flatFiles.length}` : ""}
-              </span>
-              <button
-                onClick={scrollToTop}
-                className="text-[10px] text-comment hover:text-accent transition-colors flex items-center gap-1"
-              >
-                Top
-                <Icon name="arrow_upward" size="text-[12px]" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+          </a>
+        ) : (
+          <span />
+        )}
+        {nextFile && (
+          <a href={root + nextFile.filePath}>
+            <span>
+              Next
+              <small>
+                {nextFile.sectionLabel} · {nextFile.label}
+              </small>
+            </span>
+            <ArrowRight size={18} />
+          </a>
+        )}
+      </nav>
+    </>
   );
 }

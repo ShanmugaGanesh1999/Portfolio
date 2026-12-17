@@ -1,6 +1,6 @@
 // ============================================================
 // GENERIC LLD — one parameterized Low-Level Design page that
-// replaces the six near-identical *LLD.jsx viewers. All content
+// replaces the seven project *LLD.jsx viewers. All content
 // comes from the existing *LLDData.js files (unchanged contracts):
 //   PROBLEM_SCOPE, KEY_APIS, UML_CLASSES, UML_RELATIONSHIPS,
 //   CODE_FILES, COMPLEXITY, FOLLOW_UPS, DESIGN_PATTERNS,
@@ -10,97 +10,86 @@
 import { useState } from "react";
 import { Icon } from "../../components/ui";
 
-// ──────────────────────────────────────
-// Section wrapper — collapsible terminal-style
-// ──────────────────────────────────────
-function Section({ id, command, children, defaultOpen = true }) {
-  const [open, setOpen] = useState(defaultOpen);
-  return (
-    <section className="space-y-3" id={id}>
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 text-lg font-bold w-full text-left group"
-        aria-expanded={open}
-      >
-        <span className="text-success">➜</span>
-        <span className="text-text group-hover:text-text transition-colors">
-          {command}
-        </span>
-        <Icon
-          name={open ? "expand_more" : "chevron_right"}
-          size="text-sm"
-          className="text-comment"
-        />
-      </button>
-      {open && (
-        <div className="animate-fade-in-up" style={{ animationDuration: "0.3s" }}>
-          {children}
-        </div>
-      )}
-    </section>
+import { Box, ChevronRight, ArrowRight, FileCode2 } from "lucide-react";
+import { Section, CodeBlock } from "../viewer/parts";
+
+function ClassBrowser({ classes, relationships, files, onOpen }) {
+  const [current, select] = useState(classes[0]);
+  const file = Object.keys(files).find(
+    (name) =>
+      name.split(".")[0] === current.name ||
+      files[name].code
+        .split("\n")
+        .some((line) => line.match(/^class (\w+)/)?.[1] === current.name),
   );
-}
-
-// ──────────────────────────────────────
-// UML Class Diagram — Visual representation
-// ──────────────────────────────────────
-function UMLClassCard({ cls }) {
-  const colorVar = `var(--color-${cls.color})`;
+  function link(name) {
+    const cls = classes.find((c) => c.name === name);
+    return cls && cls !== current ? (
+      <button onClick={() => select(cls)}>{name}</button>
+    ) : (
+      <span>{name}</span>
+    );
+  }
+  const relations = relationships.filter((r) =>
+    [r.from, r.to].includes(current.name),
+  );
   return (
-    <div
-      className="border rounded-md overflow-hidden bg-sidebar/30 transition-all hover:shadow-lg hover:shadow-accent/5"
-      style={{ borderColor: colorVar }}
-    >
-      <div
-        className="px-3 py-2 text-xs font-bold text-center border-b"
-        style={{
-          backgroundColor: `color-mix(in srgb, ${colorVar} 12%, transparent)`,
-          borderColor: colorVar,
-          color: colorVar,
-        }}
-      >
-        {cls.stereotype && (
-          <div className="text-[10px] font-normal opacity-70 mb-0.5">
-            &laquo;{cls.stereotype}&raquo;
-          </div>
-        )}
-        {cls.name}
+    <>
+      <p className="design-intro">
+        Select a class to see its fields, methods and relationships. Open the
+        linked source file to read the example implementation.
+      </p>
+      <div className="class-browser">
+        <div className="class-menu" role="group" aria-label="Classes">
+          {classes.map((cls) => (
+            <button
+              aria-pressed={current === cls}
+              key={cls.name}
+              onClick={() => select(cls)}
+            >
+              <Box size={17} />
+              {cls.name}
+              <ChevronRight size={15} />
+            </button>
+          ))}
+        </div>
+        <div className="class-detail" aria-live="polite">
+          <small>{current.stereotype || "Class"}</small>
+          <h3>{current.name}</h3>
+          {["fields", "methods"].map(
+            (key) =>
+              current[key].length > 0 && (
+                <div key={key}>
+                  <h4>{key}</h4>
+                  {current[key].map(({ name, visibility }, i) => (
+                    <code key={i}>
+                      <b>{visibility}</b>
+                      {name}
+                    </code>
+                  ))}
+                </div>
+              ),
+          )}
+          {relations.length > 0 && (
+            <div>
+              <h4>Relationships</h4>
+              {relations.map(({ from, to, label }, i) => (
+                <div className="relation" key={i}>
+                  {link(from)} <i>{label}</i>
+                  <ArrowRight size={15} /> {link(to)}
+                </div>
+              ))}
+            </div>
+          )}
+          {file && (
+            <a className="source" href="#lld-code" onClick={() => onOpen(file)}>
+              <FileCode2 size={17} />
+              {file}
+            </a>
+          )}
+        </div>
       </div>
-
-      {cls.fields.length > 0 && (
-        <div className="px-3 py-2 border-b border-border/50 space-y-0.5">
-          {cls.fields.map((f, i) => (
-            <div key={i} className="text-[11px] font-mono text-comment flex gap-1">
-              {f.visibility && (
-                <span
-                  className="shrink-0"
-                  style={{
-                    color:
-                      f.visibility === "+"
-                        ? "var(--color-success)"
-                        : "var(--color-keyword)",
-                  }}
-                >
-                  {f.visibility}
-                </span>
-              )}
-              <span className="text-text">{f.name}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cls.methods.length > 0 && (
-        <div className="px-3 py-2 space-y-0.5">
-          {cls.methods.map((m, i) => (
-            <div key={i} className="text-[11px] font-mono text-comment flex gap-1">
-              <span className="text-success shrink-0">{m.visibility}</span>
-              <span className="text-func">{m.name}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+    </>
   );
 }
 
@@ -108,7 +97,6 @@ function UMLClassCard({ cls }) {
  * GenericLLD — full LLD page.
  *
  * @param {Object} data          LLD data bundle from *LLDData.js
- * @param {Object} tabColors     CODE_FILES filename → color token map
  * @param {string} spaceTitle    Space complexity section heading
  * @param {string} spaceCols     Grid classes for the space section
  * @param {string} entitiesCols  Grid classes for core entities
@@ -118,7 +106,6 @@ function UMLClassCard({ cls }) {
  */
 export default function GenericLLD({
   data,
-  tabColors = {},
   spaceTitle = "Space Complexity",
   spaceCols = "sm:grid-cols-2",
   entitiesCols = "sm:grid-cols-2",
@@ -146,36 +133,82 @@ export default function GenericLLD({
   const [expandedFaq, setExpandedFaq] = useState(null);
 
   return (
-    <div className="space-y-10">
-      {/* ── 1. Problem Scope & Assumptions ── */}
-      <Section id="lld-scope" command="cat problem_scope.md" defaultOpen={true}>
+    <div className="design-body">
+      <Section id="lld-uml" title="Class explorer">
+        <ClassBrowser
+          classes={UML_CLASSES}
+          relationships={UML_RELATIONSHIPS}
+          files={CODE_FILES}
+          onOpen={setActiveFile}
+        />
+      </Section>
+      <Section id="lld-code" title="Implementation">
+        <div className="file-select">
+          <select
+            aria-label="Implementation file"
+            value={activeFile}
+            onChange={(e) => setActiveFile(e.target.value)}
+          >
+            {Object.keys(CODE_FILES).map((key) => (
+              <option key={key} value={key}>
+                {key}
+              </option>
+            ))}
+          </select>
+          <p>{file.description}</p>
+        </div>
+        <CodeBlock key={activeFile} title={file.path} lang={file.lang}>
+          {file.code}
+        </CodeBlock>
+      </Section>
+      <Section id="lld-scope" title="Problem scope">
         <div className="space-y-4">
           <h3 className="text-sm text-variable font-bold">Core Requirements</h3>
           <div className="space-y-2">
             {PROBLEM_SCOPE.coreRequirements.map((req, i) => (
-              <div key={i} className="border border-border rounded-md p-4 bg-sidebar/20">
+              <div
+                key={i}
+                className="border border-border rounded-md p-4 bg-sidebar/20"
+              >
                 <div className="flex items-start gap-2">
-                  <span className="text-success text-xs font-bold shrink-0">[{i + 1}]</span>
+                  <span className="text-success text-xs font-bold shrink-0">
+                    [{i + 1}]
+                  </span>
                   <div>
-                    <span className="text-accent text-xs font-bold">{req.title}</span>
-                    <p className="text-xs text-comment mt-1 leading-relaxed">{req.detail}</p>
+                    <span className="text-accent text-xs font-bold">
+                      {req.title}
+                    </span>
+                    <p className="text-xs text-comment mt-1 leading-relaxed">
+                      {req.detail}
+                    </p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm text-variable font-bold pt-2">Critical Assumptions</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            Critical Assumptions
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {PROBLEM_SCOPE.assumptions.map((a) => (
-              <div key={a.label} className="border border-border rounded-md p-4 bg-sidebar/20">
-                <div className="text-xs text-keyword font-bold mb-1">{a.label}</div>
-                <p className="text-xs text-comment leading-relaxed">{a.detail}</p>
+              <div
+                key={a.label}
+                className="border border-border rounded-md p-4 bg-sidebar/20"
+              >
+                <div className="text-xs text-keyword font-bold mb-1">
+                  {a.label}
+                </div>
+                <p className="text-xs text-comment leading-relaxed">
+                  {a.detail}
+                </p>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm text-variable font-bold pt-2">Core Entities</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            Core Entities
+          </h3>
           <div className={`grid grid-cols-1 ${entitiesCols} gap-2`}>
             {PROBLEM_SCOPE.coreEntities.map((e) => (
               <div
@@ -189,12 +222,16 @@ export default function GenericLLD({
                 >
                   {e.name}
                 </div>
-                <p className="text-[11px] text-comment leading-relaxed">{e.description}</p>
+                <p className="text-[11px] text-comment leading-relaxed">
+                  {e.description}
+                </p>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm text-variable font-bold pt-2">{apisHeading}</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            {apisHeading}
+          </h3>
           <div className="space-y-2">
             {KEY_APIS.map((api) => (
               <div
@@ -212,8 +249,12 @@ export default function GenericLLD({
                   {api.method}
                 </span>
                 <div>
-                  <code className="text-xs text-text font-mono">{api.signature}</code>
-                  <p className="text-[11px] text-comment mt-0.5">{api.description}</p>
+                  <code className="text-xs text-text font-mono">
+                    {api.signature}
+                  </code>
+                  <p className="text-[11px] text-comment mt-0.5">
+                    {api.description}
+                  </p>
                 </div>
               </div>
             ))}
@@ -221,73 +262,7 @@ export default function GenericLLD({
         </div>
       </Section>
 
-      {/* ── 2. UML Class Diagram ── */}
-      <Section id="lld-uml" command="./render_uml.sh --class-diagram" defaultOpen={true}>
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {UML_CLASSES.map((cls) => (
-              <UMLClassCard key={cls.name} cls={cls} />
-            ))}
-          </div>
-
-          <div className="border border-border rounded-md overflow-hidden bg-sidebar/20">
-            <div className="bg-border/30 px-3 py-1.5 text-xs text-comment border-b border-border flex items-center gap-2">
-              <Icon name="account_tree" size="text-[12px]" className="text-func" />
-              <span className="text-variable">Relationships</span>
-            </div>
-            <div className="p-3 space-y-1.5">
-              {UML_RELATIONSHIPS.map((rel, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs">
-                  <span className="text-accent font-bold font-mono">{rel.from}</span>
-                  <span className="text-comment">──▶</span>
-                  <span className="text-variable font-bold font-mono">{rel.to}</span>
-                  <span className="text-comment italic ml-1">({rel.label})</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* ── 3. Source Code ── */}
-      <Section id="lld-code" command="find src/ -type f | xargs cat" defaultOpen={true}>
-        <div className="border border-border rounded-md overflow-hidden">
-          <div className="flex border-b border-border bg-sidebar/50 overflow-x-auto scrollbar-none">
-            {Object.keys(CODE_FILES).map((key) => {
-              const color = tabColors[key] || "accent";
-              const active = key === activeFile;
-              return (
-                <button
-                  key={key}
-                  onClick={() => setActiveFile(key)}
-                  className={`flex items-center gap-1.5 px-3 py-2 text-xs border-b-2 transition-colors whitespace-nowrap ${
-                    active
-                      ? "border-current text-text bg-border/20"
-                      : "border-transparent text-comment hover:text-text"
-                  }`}
-                  style={active ? { color: `var(--color-${color})` } : {}}
-                >
-                  <Icon name="code" size="text-[14px]" />
-                  {key}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="bg-border/20 px-3 py-1.5 text-[10px] text-comment border-b border-border flex items-center gap-3">
-            <span className="text-variable font-mono">{file.path}</span>
-            <span className="text-comment/50">·</span>
-            <span>{file.description}</span>
-          </div>
-
-          <pre className="p-3 text-xs leading-relaxed overflow-x-auto bg-sidebar/20 scrollbar-thin">
-            <code className="text-text">{file.code}</code>
-          </pre>
-        </div>
-      </Section>
-
-      {/* ── 4. Complexity Analysis ── */}
-      <Section id="lld-complexity" command="cat complexity_analysis.md" defaultOpen={true}>
+      <Section id="lld-complexity" title="Complexity analysis">
         <div className="space-y-4">
           <div className="space-y-2">
             <h4 className="text-xs text-variable font-bold flex items-center gap-2">
@@ -307,7 +282,9 @@ export default function GenericLLD({
                     <span className="text-xs text-accent font-bold font-mono">
                       {item.method}()
                     </span>
-                    <p className="text-[11px] text-comment mt-0.5">{item.detail}</p>
+                    <p className="text-[11px] text-comment mt-0.5">
+                      {item.detail}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -321,9 +298,14 @@ export default function GenericLLD({
             </h4>
             <div className={`grid grid-cols-1 ${spaceCols} gap-2`}>
               {COMPLEXITY.space.map((item) => (
-                <div key={item.component} className="border border-border rounded-md p-3 bg-sidebar/20">
+                <div
+                  key={item.component}
+                  className="border border-border rounded-md p-3 bg-sidebar/20"
+                >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs text-keyword font-bold">{item.component}</span>
+                    <span className="text-xs text-keyword font-bold">
+                      {item.component}
+                    </span>
                     <span className="text-xs font-mono text-func font-bold bg-func/10 px-1.5 py-0.5 rounded border border-func/20">
                       {item.complexity}
                     </span>
@@ -342,18 +324,32 @@ export default function GenericLLD({
             {concurrencyStacked ? (
               <div className="space-y-2">
                 {COMPLEXITY.concurrency.map((item) => (
-                  <div key={item.label} className="border border-border rounded-md p-3 bg-sidebar/20">
-                    <span className="text-xs text-success font-bold font-mono">{item.label}</span>
-                    <p className="text-[11px] text-comment mt-1">{item.detail}</p>
+                  <div
+                    key={item.label}
+                    className="border border-border rounded-md p-3 bg-sidebar/20"
+                  >
+                    <span className="text-xs text-success font-bold font-mono">
+                      {item.label}
+                    </span>
+                    <p className="text-[11px] text-comment mt-1">
+                      {item.detail}
+                    </p>
                   </div>
                 ))}
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {COMPLEXITY.concurrency.map((item) => (
-                  <div key={item.label} className="border border-border rounded-md p-3 bg-sidebar/20">
-                    <span className="text-xs text-success font-bold">{item.label}</span>
-                    <p className="text-[11px] text-comment mt-1">{item.detail}</p>
+                  <div
+                    key={item.label}
+                    className="border border-border rounded-md p-3 bg-sidebar/20"
+                  >
+                    <span className="text-xs text-success font-bold">
+                      {item.label}
+                    </span>
+                    <p className="text-[11px] text-comment mt-1">
+                      {item.detail}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -361,19 +357,24 @@ export default function GenericLLD({
           </div>
         </div>
       </Section>
-
-      {/* ── 5. Follow-Up Questions ── */}
-      <Section id="lld-followups" command="cat interview_questions.md --top-5" defaultOpen={true}>
+      <Section id="lld-followups" title="Follow-up questions">
         <div className="space-y-2">
           {FOLLOW_UPS.map((faq, i) => (
-            <div key={i} className="border border-border rounded-md overflow-hidden transition-all">
+            <div
+              key={i}
+              className="border border-border rounded-md overflow-hidden transition-all"
+            >
               <button
                 onClick={() => setExpandedFaq(expandedFaq === i ? null : i)}
                 aria-expanded={expandedFaq === i}
                 className="w-full text-left px-4 py-3 flex items-start gap-2 hover:bg-border/20 transition-colors"
               >
-                <span className="text-accent font-bold text-xs shrink-0 mt-0.5">Q{i + 1}</span>
-                <span className="text-xs text-text leading-relaxed flex-1">{faq.question}</span>
+                <span className="text-accent font-bold text-xs shrink-0 mt-0.5">
+                  Q{i + 1}
+                </span>
+                <span className="text-xs text-text leading-relaxed flex-1">
+                  {faq.question}
+                </span>
                 <Icon
                   name={expandedFaq === i ? "expand_more" : "chevron_right"}
                   size="text-sm"
@@ -381,10 +382,14 @@ export default function GenericLLD({
                 />
               </button>
               {expandedFaq === i && (
-                <div className="px-4 pb-3 animate-fade-in-up" style={{ animationDuration: "0.2s" }}>
+                <div
+                  className="px-4 pb-3 animate-fade-in-up"
+                  style={{ animationDuration: "0.2s" }}
+                >
                   <div className="border-l-2 border-success/40 pl-3 ml-5">
                     <p className="text-[11px] text-comment leading-relaxed">
-                      <span className="text-success font-bold">A:</span> {faq.answer}
+                      <span className="text-success font-bold">A:</span>{" "}
+                      {faq.answer}
                     </p>
                   </div>
                 </div>
@@ -393,33 +398,42 @@ export default function GenericLLD({
           ))}
         </div>
       </Section>
-
-      {/* ── 6. Design Justification ── */}
-      <Section
-        id="lld-justification"
-        command="git log --format='%s' -- DESIGN_DECISIONS.md"
-        defaultOpen={true}
-      >
+      <Section id="lld-justification" title="Design decisions">
         <div className="space-y-4">
-          <h3 className="text-sm text-variable font-bold">Design Patterns Used</h3>
+          <h3 className="text-sm text-variable font-bold">
+            Design Patterns Used
+          </h3>
           <div className="space-y-2">
             {DESIGN_PATTERNS.map((dp) => (
-              <div key={dp.pattern} className="border border-border rounded-md p-4 bg-sidebar/20">
+              <div
+                key={dp.pattern}
+                className="border border-border rounded-md p-4 bg-sidebar/20"
+              >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs text-func font-bold">{dp.pattern}</span>
+                  <span className="text-xs text-func font-bold">
+                    {dp.pattern}
+                  </span>
                   <span className="text-[10px] text-comment font-mono bg-border/30 px-1.5 py-0.5 rounded">
                     {dp.location}
                   </span>
                 </div>
-                <p className="text-xs text-comment leading-relaxed">{dp.detail}</p>
+                <p className="text-xs text-comment leading-relaxed">
+                  {dp.detail}
+                </p>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm text-variable font-bold pt-2">SOLID Principle</h3>
+          <h3 className="text-sm text-variable font-bold pt-2">
+            SOLID Principle
+          </h3>
           <div className="border-l-4 border-accent/40 pl-4 bg-sidebar/20 p-4 rounded-r-md">
-            <div className="text-xs text-accent font-bold mb-1">{SOLID_PRINCIPLE.principle}</div>
-            <p className="text-xs text-comment leading-relaxed">{SOLID_PRINCIPLE.detail}</p>
+            <div className="text-xs text-accent font-bold mb-1">
+              {SOLID_PRINCIPLE.principle}
+            </div>
+            <p className="text-xs text-comment leading-relaxed">
+              {SOLID_PRINCIPLE.detail}
+            </p>
           </div>
         </div>
       </Section>

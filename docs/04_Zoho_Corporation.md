@@ -10,18 +10,20 @@
 
 - Revamped the Tax Configuration system using Java and API versioning. Enabled backward-compatible tax workflows across 7+ integrated systems with scalable design and reliable release management.
 
-- Built a Java NIO Custom Validation Rules system for CRM record creation and edit flows. Processed 1.47+M records per day with non-blocking validation and high-throughput execution.
+- Built a Java NIO Custom Validation Rules system for CRM record creation and edit flows. Processed 2.3 million records per hour using non-blocking validation.
 
-- Built a Kafka-based Rollup Summary pipeline to update parent aggregation fields from child record changes. Processed 13+M record events per day with an event-driven architecture.
+- Built a Kafka-based Rollup Summary pipeline to update parent aggregation fields from child record changes. Processed 1.8 million record events per second.
 
 - Rebuilt Zoho CRM Recent Items storage to cache each user's latest 20 records. Reduced retrieval latency by 50% and improved record navigation.
+
+- Took ownership of Quick Create, which lets users add related records from a lookup field.
 
 ## Project 1: Tax Configuration & Calculation Service
 
 **Status:** PRODUCTION
 **Tech Stack:** Java, PostgreSQL, Redis, Kafka, DynamoDB
 
-> Java and API versioning based tax workflow across 7+ integrated systems, paired with NIO-based validation at 1.47+M records per day and Kafka based rollup processing 13+M record events per day.
+> Java and API versioning based tax workflow across 7+ integrated systems, paired with NIO-based validation and Kafka-based rollup processing.
 
 ### Illustrative system design
 
@@ -79,7 +81,7 @@ ALB → API Gateway (Kong + Rate Limiter)
 **Status:** PRODUCTION
 **Tech Stack:** Java, Kafka, Redis, PostgreSQL, NIO
 
-> Java NIO based Custom Validation Rules system for CRM record creation and edit flows, processing 1.47+M records per day with non blocking validation logic.
+> Java NIO based Custom Validation Rules system for CRM record creation and edit flows with non blocking validation logic.
 
 ### Illustrative system design
 
@@ -137,7 +139,7 @@ ALB → API Gateway (Kong)
 **Status:** PRODUCTION
 **Tech Stack:** Java, Kafka, Redis, PostgreSQL, Microservices
 
-> Kafka based Rollup Summary pipeline that instantly updates parent aggregation fields from child record changes, processing 13+M record events per day.
+> Kafka based Rollup Summary pipeline that instantly updates parent aggregation fields from child record changes.
 
 ### Illustrative system design
 

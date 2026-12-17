@@ -25,19 +25,14 @@ const data = {
 };
 
 export default function MarketDataLLD() {
-  return <GenericLLD data={data} tabColors={{
-    "MarketData.java": "accent",
-    "AggregatedQuote.java": "success",
-    "DataSource.java": "func",
-    "DataSourceAdapter.java": "variable",
-    "MarketDataRepository.java": "func",
-    "MarketDataAggregator.java": "keyword",
-    "SimulatedPollingAdapter.java": "string",
-    "MarketDataDemo.java": "accent",
-  }}
-  spaceTitle="Memory Footprint"
-  spaceCols="sm:grid-cols-3"
-  concurrencyStacked
-  concurrencyTitle="Concurrency Primitives"
-  apisHeading="API Signatures" />;
+  return (
+    <GenericLLD
+      data={data}
+      spaceTitle="Memory Footprint"
+      spaceCols="sm:grid-cols-3"
+      concurrencyStacked
+      concurrencyTitle="Concurrency Primitives"
+      apisHeading="API Signatures"
+    />
+  );
 }

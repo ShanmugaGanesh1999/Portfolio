@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-const ThemeContext = createContext({ theme: "dark", toggle: () => {}, setTheme: () => {} });
+const ThemeContext = createContext({ theme: "light", toggle: () => {}, setTheme: () => {} });
 
 const THEME_BG = { dark: "#181818", light: "#fcfcfc" };
 
