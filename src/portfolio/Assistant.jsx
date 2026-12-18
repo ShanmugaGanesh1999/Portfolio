@@ -13,7 +13,15 @@ const labels = {
   error: "Chat unavailable",
   pending: "Reading the portfolio",
 };
-export default function Assistant() {
+export default function Assistant({ project }) {
+  const prompts = project
+    ? [
+        "What problem does " + project.title + " solve?",
+        "How does the " + project.title + " architecture work?",
+        "Explain the low-level design of " + project.title + ".",
+        "What tradeoffs does " + project.title + " illustrate?",
+      ]
+    : suggestions;
   const [turns, setTurns] = useState([]);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,7 +36,9 @@ export default function Assistant() {
   async function ask(question) {
     const query = question.trim();
     if (controller.current || query.length < 2) return;
-    const topic = turns.at(-1)?.sources[0]?.href;
+    const topic =
+      turns.at(-1)?.sources[0]?.href ??
+      (project ? "/projects/" + project.id : undefined);
     const request = new AbortController();
     controller.current = request;
     const { signal } = request;
@@ -82,8 +92,17 @@ export default function Assistant() {
         Ask about my work<span>.</span>
       </h1>
       <p className="ask-intro">
-        Explore my projects, career and{" "}
-        <a href="/how-i-work">how I work with AI</a>.
+        {project ? (
+          <>
+            Ask about <a href={"/projects/" + project.id}>{project.title}</a> or{" "}
+            <a href="/ask">explore the whole portfolio</a>.
+          </>
+        ) : (
+          <>
+            Explore my projects, career and{" "}
+            <a href="/how-i-work">how I work with AI</a>.
+          </>
+        )}
       </p>
       {turns.length > 0 && (
         <>
@@ -182,7 +201,7 @@ export default function Assistant() {
       </small>
       {!turns.length && (
         <div className="ask-suggestions">
-          {suggestions.map((q) => (
+          {prompts.map((q) => (
             <button key={q} onClick={() => ask(q)}>
               {q}
               <ArrowUpRight size={18} />

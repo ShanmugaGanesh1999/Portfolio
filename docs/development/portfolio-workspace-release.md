@@ -4,22 +4,12 @@
 
 AI requests go through `/api/chat` on the portfolio Worker. Set the Worker runtime secret `OPENROUTER_API_KEY` in Cloudflare (or `npx wrangler secret put OPENROUTER_API_KEY`). A build-only `VITE_OPENROUTER_API_KEY` does not configure the runtime and is no longer used. Never put the provider key into a Vite variable. Rotate any key previously distributed in client assets.
 
-`npm run build` generates the server-owned document context and builds static assets. Wrangler bundles `worker/index.js`, serves `dist` through `ASSETS`, and applies its `CHAT_RATE_LIMITER` binding (10 requests per IP per minute per Cloudflare location). This is an abuse limit, not a global spending cap. Missing runtime configuration returns a controlled 503; document navigation and slash commands remain available.
+Run `npm run build` to generate the allowlisted public context and build the site. The Worker sends only a visitor’s current question and matching public excerpts to OpenRouter’s free router. The server selects the model, prompt and sources. It never forwards a client-supplied transcript. Ask Me keeps up to six exchanges in page memory. Only the primary source path is sent back with a follow-up.
 
-For local full-stack testing: `npm run build`, place the secret in ignored `.dev.vars`, and run `npx wrangler dev`. Vite-only development serves the UI without the Worker endpoint.
+Cloudflare applies six requests per IP per minute at each location. One SQLite-backed ChatQuota Durable Object coordinates provider reservations across locations. The limits are 12 per minute and 45 per rolling day, including failed attempts. Each IP gets a daily pseudonym and up to eight reservations under that pseudonym. The object retains timestamps and pseudonyms for the latest window and prunes them on the next reservation. Exact public suggestion answers may be reused in the same Worker instance. Other OpenRouter clients can consume the account’s remaining quota.
+
+Run `npm run build` and `npx wrangler dev` for a full-stack preview. Without a runtime secret, relevant questions show labeled portfolio notes. For an optional local provider test, use an ignored `.dev.vars` file. Keep production credentials in Cloudflare only.
 
 ## Verification
 
-Run `npm test` and `npm run build`. Check document source/preview, search to source line, preview/pinned tabs, settings, Agent modes and context, stop/retry, and Claude repeated output and session restore. Verify provider streaming on the deployed endpoint after the secret is available.
-
-## Storage and scope
-
-Sessions stay in this browser, bounded to 20 conversations per shell and 100 transcript entries per conversation. Storage failures fall back to in-memory sessions. Documents are read-only; commands operate on the portfolio, not an operating-system shell. Existing project and prep links remain supported.
-
-### Release verification (2026-09-15)
-
-- 17 Node tests pass, covering document routes/tab state, loading order and interruption, text reveal, session storage, request validation/rate limiting, and SSE parsing.
-- Production Vite build and Wrangler deploy dry run pass; changed-code ESLint passes.
-- Browser checks: document preview/source, content search to matching line, font/motion persistence across reload, interrupted Claude transcript restoration, rename/resume, repeated `/projects`, mobile navigation/layout bounds, Agent Shift+Tab modes, and Tab-completed document context.
-- Full repository lint still reports existing issues in `src/prep/parseMermaid.js`; those are outside this release.
-- Provider success remains dependent on the production Worker secret; mock-provider tests do not establish live provider availability.
+Run `npm test`, `npm run lint`, `npm audit` and `npm run build`. Check the project views and navigation at desktop and mobile sizes. On `/ask`, verify the scope reply, source links, follow-ups, stop control and reset. After deployment, verify that an in-scope question returns the AI label and a valid local source. A portfolio excerpt alone does not establish provider availability.

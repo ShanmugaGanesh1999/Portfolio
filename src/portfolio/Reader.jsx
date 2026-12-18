@@ -194,6 +194,9 @@ function Overview({ study, guide }) {
           </p>
         )}
         {related.length > 0 && <StudyLinks items={related} />}
+        <a className="source" href={"/ask?project=" + study.id}>
+          Ask about this project <ArrowUpRight size={17} />
+        </a>
         {reference && (
           <div className="reference">
             <small>Related reading</small>
@@ -293,7 +296,7 @@ function CaseStudy({ study, view }) {
       {!view ? (
         <Overview study={study} guide={guide} />
       ) : (
-        <DesignLayout base={base} view={view} guide={guide}>
+        <DesignLayout key={base + view} base={base} view={view} guide={guide}>
           <Design study={study} lowLevel={view === "low-level"} />
         </DesignLayout>
       )}
@@ -329,7 +332,8 @@ export default function Reader() {
     content = <Methods slug={slug} />;
   } else if (section === "ask") {
     title = "Ask about my work";
-    content = <Assistant />;
+    const id = new URLSearchParams(location.search).get("project");
+    content = <Assistant key={id} project={studies.find((s) => s.id === id)} />;
   } else if (course) {
     const path =
       [view, ...rest]

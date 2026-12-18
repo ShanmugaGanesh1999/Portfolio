@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { studies } from "../src/data/caseStudies.js";
 import { methods } from "../src/data/methods.js";
+import { designDetails } from "../src/data/designDetails.js";
 import { designExamples } from "../src/data/designExamples.js";
 import {
   ABOUT,
@@ -94,6 +95,15 @@ for (const job of EXPERIENCE) {
     job.description.slice(1).map((line) => line.text || line),
   );
 }
+const walkthroughs = {
+  "market-data": "marketData",
+  "tax-config": "taxConfig",
+  "recent-items": "recentItems",
+  "record-validation": "validation",
+  "rollup-summary": "rollupSummary",
+  "ml-lead-scoring": "mlLeadScoring",
+  "access-mgmt": "accessMgmt",
+};
 for (const s of studies) {
   add(
     s.title,
@@ -103,18 +113,59 @@ for (const s of studies) {
     s.sections.map(([title, body]) => title + ". " + body),
   );
   const design = designExamples[s.id];
-  if (design)
-    add(
-      s.title + " design",
-      "/projects/" + s.id + "/high-level",
-      s.id + " architecture design",
-      "Illustrative design. " + design.decision,
-      [
-        ...design.flow.map(([name, body]) => name + ". " + body),
-        design.rule,
-        design.check,
-      ],
+  const details = designDetails[s.id];
+  let high, low;
+  if (design) {
+    high = [
+      design.decision,
+      details.goal,
+      details.store,
+      details.scale,
+      details.recover,
+      ...design.flow.map(([name, body]) => name + ". " + body),
+    ];
+    low = [
+      design.rule,
+      details.lock,
+      details.cost,
+      design.check,
+      details.variant + ". " + details.outcome,
+      ...details.classes.map(([name, fields, methods]) =>
+        [name, fields, methods].join(" · "),
+      ),
+    ];
+  } else {
+    const module = walkthroughs[s.id];
+    const { SUMMARY, REQUIREMENTS } = await import(
+      "../src/projects/" + module + "Data.js"
     );
+    const { LLD_META, UML_CLASSES, KEY_APIS } = await import(
+      "../src/projects/" + module + "LLDData.js"
+    );
+    high = [
+      SUMMARY,
+      ...REQUIREMENTS.functional.map((req) => req.detail).filter(Boolean),
+    ];
+    low = [
+      LLD_META.subtitle +
+        ". Classes include " +
+        UML_CLASSES.map((c) => c.name).join(", ") +
+        ".",
+      ...KEY_APIS.map((api) => api.description).filter(Boolean),
+    ];
+  }
+  for (const [level, content] of [
+    ["high-level", high],
+    ["low-level", low],
+  ]) {
+    add(
+      s.title + " · " + level + " design",
+      "/projects/" + s.id + "/" + level,
+      s.id + " " + s.title,
+      "Illustrative design. " + content[0],
+      content.slice(1),
+    );
+  }
 }
 for (const m of methods) {
   add(

@@ -134,3 +134,33 @@ test("rollup summary points at field configuration and skills cover the current 
     assert.ok(tools.includes(tool), tool);
   assert.ok(!tools.includes("Rust"));
 });
+
+test("every illustrative design has distinct components, operating constraints and contrasting outcomes", async () => {
+  const { designExamples } = await import("../src/data/designExamples.js");
+  const { designDetails } = await import("../src/data/designDetails.js");
+  assert.deepEqual(
+    new Set(Object.keys(designDetails)),
+    new Set(Object.keys(designExamples)),
+  );
+  for (const [id, d] of Object.entries(designDetails)) {
+    for (const key of [
+      "goal",
+      "store",
+      "scale",
+      "recover",
+      "api",
+      "result",
+      "lock",
+      "cost",
+      "variant",
+      "outcome",
+    ])
+      assert.ok(d[key]?.length > 10, id + " " + key);
+    assert.match(d.api, /^(GET|POST|PUT) \//);
+    assert.equal(new Set(d.classes.map(([name]) => name)).size, 3);
+    d.classes.forEach(([name, fields, methods, link], i) => {
+      assert.ok(name && fields && methods.includes("("), id);
+      if (i < 2) assert.ok(link, id);
+    });
+  }
+});

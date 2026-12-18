@@ -32,3 +32,6 @@ dist-ssr
 worker/generated/
 .wrangler/
 .dev.vars
+.dev.vars.*
+.env.*
+!.env.example

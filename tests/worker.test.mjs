@@ -131,6 +131,7 @@ test("free model, server-only context and cache for exact public suggestions", a
   assert.equal(outbound.mock.callCount(), 1);
   const [url, init] = outbound.mock.calls[0].arguments;
   assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
+  assert.equal(init.redirect, "manual");
   assert.equal(init.headers.Authorization, "Bearer " + env.OPENROUTER_API_KEY);
   const { messages, model } = JSON.parse(init.body);
   assert.equal(model, "openrouter/free");
@@ -184,4 +185,15 @@ test("shared quota bounds per-visitor, burst and rolling daily usage", async (t)
   assert.equal(await reserve("new"), 429);
   t.mock.timers.tick(86400000);
   assert.equal(await reserve("new"), 204);
+});
+test("each project has both design levels in the public assistant index", async () => {
+  const { studies } = await import("../src/data/caseStudies.js");
+  for (const study of studies)
+    for (const level of ["high-level", "low-level"]) {
+      const query = study.title + " " + level + " design";
+      const first = retrieve({ query })[0];
+      assert.equal(first.href, "/projects/" + study.id + "/" + level, query);
+      assert.match(first.excerpt, /Illustrative design/);
+      assert.doesNotMatch(first.excerpt, /undefined|\[object Object\]/);
+    }
 });

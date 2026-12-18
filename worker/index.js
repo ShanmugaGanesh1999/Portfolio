@@ -93,7 +93,7 @@ async function respond(body, ip, env, signal) {
     "https://openrouter.ai/api/v1/chat/completions",
     {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer " + env.OPENROUTER_API_KEY,
