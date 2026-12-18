@@ -1,3 +1,109 @@
+.article {
+  padding: clamp(28px, 4vw, 60px) 7%;
+  overflow-wrap: anywhere;
+}
+.article h2 {
+  font-size: clamp(40px, 4vw, 58px) !important;
+}
+.article .context {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.article .lede {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  margin: 22px 0 28px;
+  color: #222;
+}
+.article-art {
+  width: 100%;
+  aspect-ratio: 2.25;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.article h3 {
+  font-size: 24px;
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  margin: 30px 0 6px;
+  line-height: 1.25;
+}
+.article p {
+  font-size: 17px;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+}
+.article .primary,
+.inline-link {
+  margin-top: 28px;
+}
+.result {
+  gap: 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+.result p {
+  font-size: 15px;
+  margin-top: 5px;
+}
+.result svg {
+  flex-shrink: 0;
+}
+.search-field {
+  gap: 12px;
+  border-bottom: 1.5px solid;
+  padding: 16px 0;
+  margin: 22px 0 10px;
+}
+.search-field:focus-within {
+  border-color: var(--orange);
+}
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  font-size: 16px;
+}
+.design,
+.notebook {
+  --color-comment: #535353;
+  --color-keyword: #813e26;
+  --color-func: #344e64;
+  --color-variable: #743f49;
+  padding: 4%;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.assistant p {
+  margin-top: 16px;
+}
+.assistant a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.assistant button {
+  text-align: left;
+}
+.design pre,
+.notebook pre {
+  overflow: auto;
+  white-space: pre;
+}
+.notice {
+  margin-bottom: 32px;
+  color: var(--secondary);
+}
+.notebook select {
+  width: 100%;
+  padding: 12px;
+  background: #ecece8;
+  border-radius: 6px;
+}
+.notebook .sticky {
+  position: static;
+}
 /* Profile */
 .profile-link,
 .source,
@@ -92,7 +198,6 @@
 }
 /* Project directory and case studies */
 .page {
-  border-top: 1px solid var(--line);
   padding: clamp(24px, 2.5vw, 38px) 0 clamp(58px, 7vw, 108px);
   min-height: 75vh;
 }
@@ -161,7 +266,7 @@
 .design-index {
   align-self: start;
   position: sticky;
-  top: 32px;
+  top: calc(var(--nav) + 24px);
   padding-right: 12%;
   border-right: 1px solid #ddd;
 }
@@ -848,6 +953,13 @@
   align-items: center;
   gap: 5%;
 }
+.ai-feature > a {
+  padding: 12px;
+  background: white;
+}
+.ai-feature .project-cover {
+  aspect-ratio: 1.45;
+}
 .agent-art {
   color: white;
   border-radius: 14px;
@@ -868,9 +980,9 @@
   animation: orbit 2.8s linear infinite;
 }
 .ai-description > div:first-child > p:first-child {
-  font-size: clamp(15px, 1.2vw, 19px);
-  font-weight: 580;
-  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--secondary);
 }
 .ai-description h3 {
   font-size: clamp(32px, 3.25vw, 50px);
@@ -903,10 +1015,9 @@
   font-variant-numeric: tabular-nums;
 }
 .ai-controls button {
-  height: 43px;
-  width: 43px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
+  height: 44px;
+  width: 44px;
+  background: white;
   display: grid;
   place-items: center;
 }
@@ -952,7 +1063,7 @@
   padding: 5px 0;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 830px) {
   .ai-feature {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -966,17 +1077,74 @@
   .project-filters {
     gap: 18px;
   }
-  .chapter-head:has(+ .ai-feature) {
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-  .ai-controls button {
-    height: 44px;
-    width: 44px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .agent-art .signal {
     display: none;
   }
+}
+
+.page h1 {
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.page h1,
+.page h2,
+.page h3 {
+  overflow-wrap: anywhere;
+}
+.page .search-field input:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
+.page .result svg {
+  transition: transform 0.25s;
+}
+.page .result[href]:hover svg {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 760px) {
+  .article p {
+    font-size: 16px;
+  }
+}
+.overview aside,
+.design-index {
+  max-height: calc(100dvh - var(--nav) - 52px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.overview aside {
+  padding-bottom: 10px;
+}
+.product-info {
+  border: 0;
+  border-radius: 0;
+  border-left: 3px solid var(--orange);
+}
+.view-nav {
+  flex-wrap: wrap;
+}
+.view-nav a {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .overview aside,
+  .design-index {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.reference {
+  margin-top: 24px;
+}
+.reference small {
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.overview .reference .source {
+  margin-top: 6px;
 }

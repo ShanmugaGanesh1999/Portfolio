@@ -23,6 +23,8 @@ import {
   AlertCircle,
   FileText,
 } from "lucide-react";
+import ProjectCover from "./ProjectCover";
+import { Tag } from "./Sections";
 import { aiProjects } from "../data/aiProjects";
 
 const paths = {
@@ -214,21 +216,24 @@ export default function AIWork() {
   }
   return (
     <section
-      className="chapter"
+      className="rail block chapter"
       id="ai-work"
       aria-label="AI engineering projects"
     >
+      <Tag>AI projects</Tag>
       <div className="chapter-head">
         <h2>
-          AI engineering<span>.</span>
+          AI <em>engineering.</em>
         </h2>
-        <a href="/projects?focus=ai">
-          All AI projects <ArrowUpRight size={20} />
+        <a className="jump" href="/projects?focus=ai">
+          All AI projects <ArrowUpRight />
         </a>
       </div>
       <div className="ai-feature">
         <a href={href} aria-label={"Read about " + project.title}>
-          <AgentFlow key={project.id} id={project.id} />
+          <div className="project-cover">
+            <ProjectCover project={project} />
+          </div>
         </a>
         <div className="ai-description">
           <div aria-live="polite" aria-atomic="true">
@@ -254,24 +259,8 @@ export default function AIWork() {
         </div>
       </div>
       <a id="how-i-work" href="/how-i-work" className="method-preview">
-        <svg aria-hidden="true" viewBox="0 0 120 64" fill="none">
-          {[-22, 0, 22].map((d) => (
-            <g key={d}>
-              <path
-                d={`M10 32 C36 32,29 ${32 + d},60 ${32 + d} S85 32,110 32`}
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <circle cx="60" cy={32 + d} r="6" fill="var(--orange)" />
-            </g>
-          ))}
-          <circle cx="10" cy="32" r="8" fill="currentColor" />
-          <circle cx="110" cy="32" r="8" fill="currentColor" />
-        </svg>
-        <strong>
-          How I work<span>.</span>
-        </strong>
-        <span>Explore how I plan, delegate and verify AI-assisted work.</span>
+        <strong>How I work</strong>
+        <span>How I plan, delegate and verify AI-assisted work.</span>
         <ArrowUpRight />
       </a>
     </section>

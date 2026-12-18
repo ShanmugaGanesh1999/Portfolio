@@ -1,0 +1,107 @@
+.example-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.example-label svg {
+  color: var(--orange);
+}
+.example-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.example-flow button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  position: relative;
+  font-weight: 610;
+  line-height: 1.2;
+  font-size: clamp(15px, 1.32vw, 21px);
+  letter-spacing: -0.035em;
+  background: white;
+  padding: clamp(12px, 1.4vw, 22px);
+  border-bottom: 3px solid var(--line);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.example-flow small {
+  color: var(--color-accent);
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+.example-flow svg {
+  position: absolute;
+  right: -20px;
+  top: calc(50% - 9px);
+  color: var(--secondary);
+}
+.example-flow button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--orange);
+}
+.example-flow button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.example-flow button[aria-pressed="true"] small {
+  color: #ff8255;
+}
+.example-step {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  gap: 24px;
+  padding: clamp(18px, 2vw, 32px);
+  min-height: 160px;
+}
+.example-step h3 {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.example-step p {
+  margin-top: 6px;
+  color: var(--secondary);
+  max-width: 60ch;
+}
+.example-step > div:last-child {
+  display: flex;
+  gap: 5px;
+}
+.example-step button {
+  background: var(--paper);
+  padding: 13px;
+}
+.example-step button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.example-step button:enabled:hover {
+  background: var(--orange);
+  color: white;
+}
+@media (max-width: 1000px) {
+  .example-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .example-flow svg {
+    display: none;
+  }
+  .example-flow small {
+    margin-bottom: 10px;
+  }
+  .example-step {
+    align-items: start;
+    flex-direction: column;
+    gap: 15px;
+  }
+}

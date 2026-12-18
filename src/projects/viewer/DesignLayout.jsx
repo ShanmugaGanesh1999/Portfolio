@@ -68,7 +68,7 @@ export default function DesignLayout({ base, view, guide, children }) {
             target="_blank"
             rel="noreferrer"
           >
-            Zoho documentation <ArrowUpRight size={17} />
+            {guide.title} <ArrowUpRight size={17} />
           </a>
         )}
       </aside>

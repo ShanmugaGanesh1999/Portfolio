@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import Hero, { Header } from "./portfolio/Hero";
-import { Work, Experience, About, Contact } from "./portfolio/Sections";
+import { Work, Experience, About, Contact, Build } from "./portfolio/Sections";
 import AIWork from "./portfolio/AIWork";
 import Profile from "./portfolio/Profile";
 import Reader from "./portfolio/Reader";
-import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/inter/opsz.css";
 import "@fontsource/material-symbols-outlined/400.css";
 import "./portfolio/portfolio.css";
 import "./portfolio/pages.css";
@@ -17,6 +17,14 @@ const legacy = {
   credentials: "/#education",
   contact: "/#contact",
 };
+
+// Clicking the current fragment again doesn't fire hashchange.
+function reopenDetails(event) {
+  const link = event.target.closest("a[href]");
+  if (!link?.hash || link.href !== location.href) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
 
 function followAnchor() {
   const raw = location.hash.slice(1);
@@ -47,23 +55,43 @@ export default function App() {
     window.addEventListener("hashchange", followAnchor);
     return () => window.removeEventListener("hashchange", followAnchor);
   }, []);
+  useEffect(() => {
+    if (
+      !home ||
+      !("IntersectionObserver" in window) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("enter");
+        observer.unobserve(entry.target);
+      }
+    });
+    document
+      .querySelectorAll(".home h2, .stats, .covers a, .build .row")
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [home]);
   return (
-    <div className="portfolio" id="hero">
-      <Header />
-      <main className="wrap">
-        {home ? (
-          <>
-            <Hero />
-            <Work />
-            <AIWork />
-            <Experience />
-            <About />
-            <Profile />
-          </>
-        ) : (
+    <div className="portfolio" id="hero" onClick={reopenDetails}>
+      <Header home={home} />
+      {home ? (
+        <main className="home">
+          <Hero />
+          <About />
+          <Work />
+          <Build />
+          <AIWork />
+          <Experience />
+          <Profile />
+        </main>
+      ) : (
+        <main className="wrap">
           <Reader />
-        )}
-      </main>
+        </main>
+      )}
       <Contact />
     </div>
   );

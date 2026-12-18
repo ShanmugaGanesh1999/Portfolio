@@ -72,7 +72,7 @@ export const studies = [
     company: "Zoho",
     area: "Five CRM features",
     intro:
-      "In August, I took on several areas of Zoho CRM. My work ranged from the form a salesperson opens during a call to the background processing that keeps an account’s totals accurate.",
+      "I worked on five Zoho CRM features, ranging from the form a salesperson opens during a call to the background processing that keeps an account’s totals accurate.",
     sections: [
       [
         "Creating and finding records",
@@ -173,11 +173,15 @@ export const studies = [
     sections: [
       [
         "When a deal changes accounts",
-        "A summary might show the total value of deals for an account. Moving a deal affects two totals. Its value has to come out of one account and appear in the other.",
+        "Suppose a $2,000 deal moves from an account worth $9,000 to one worth $3,000. The first total falls to $7,000 and the second rises to $5,000. A consumer needs both the previous and current account IDs to get both sides right.",
       ],
       [
         "Separating writes from aggregation",
-        "I moved the aggregation work onto a stream of record changes. The design walkthrough covers how to apply differences for sums and counts, when to recompute a minimum or maximum, and how to handle a repeated event.",
+        "I moved aggregation onto a Kafka stream so a salesperson could save a record without waiting for every parent summary to update. There’s a trade-off. A dashboard can show the previous total briefly while consumers process the change.",
+      ],
+      [
+        "Which totals need a second look?",
+        "Sums and counts can use the difference between the old and new values. If the largest deal moves away, subtracting its value won’t tell you the next largest deal. The consumer needs to check the remaining records. Replaying the same event should leave both totals unchanged.",
       ],
     ],
   },
@@ -374,25 +378,93 @@ export const studies = [
       ],
     ],
   },
-];
-
-export const independent = [
-  ["ScopeAI", "Document property damage and prepare inspection reports."],
-  ["SEC GPT", "Analyze financial filings and answer research questions."],
-  ["FinTrack", "Track expenses and personal finances."],
-  [
-    "Intersection",
-    "Manage event registration, judging and evaluation.",
-    "Intersection",
-  ],
-  [
-    "SkillTrack",
-    "Manage course enrollment and learning.",
-    "learning-management-and-course-enrollment",
-  ],
-  [
-    "E-commerce platform",
-    "Coordinate order management across microservices.",
-    "ecommerce-order-management-system",
-  ],
+  {
+    id: "scope-ai",
+    title: "ScopeAI",
+    company: "Independent project",
+    area: "Property inspections",
+    ai: true,
+    intro:
+      "ScopeAI helps an inspector turn observations about property damage into an inspection report.",
+    sections: [
+      [
+        "From observation to report",
+        "A report needs to make clear which part of a property was inspected and what the inspector saw. A ceiling stain in the kitchen and one in the hallway need separate references, even if the descriptions sound similar.",
+      ],
+    ],
+  },
+  {
+    id: "sec-gpt",
+    title: "SEC GPT",
+    company: "Independent project",
+    area: "Financial research",
+    ai: true,
+    intro:
+      "SEC GPT helps readers investigate a company by asking questions about its public filings.",
+    sections: [
+      [
+        "Comparing reporting periods",
+        "A revenue figure only makes sense in context. A reader comparing two quarters needs the same metric, currency and period length in each filing. The filing itself is where the reader can check those details.",
+      ],
+    ],
+  },
+  {
+    id: "fintrack",
+    title: "FinTrack",
+    company: "Independent project",
+    area: "Personal finance",
+    intro:
+      "FinTrack brings expenses together so a person can see where their money went.",
+    sections: [
+      [
+        "Reconciling a month",
+        "Consider a grocery purchase followed by a partial refund. The history should preserve both entries while the spending summary shows their net effect.",
+      ],
+    ],
+  },
+  {
+    id: "intersection",
+    title: "Intersection",
+    company: "Independent project",
+    area: "Event management",
+    repo: "Intersection",
+    intro:
+      "Intersection connects student registration, judging and event administration through three dashboards.",
+    sections: [
+      [
+        "Three views of one event",
+        "Students register their submissions, judges evaluate entries, and administrators coordinate the event. The same submission needs to be identifiable in all three views, even when two teams choose the same project name.",
+      ],
+    ],
+  },
+  {
+    id: "skilltrack",
+    title: "SkillTrack",
+    company: "Independent project",
+    area: "Course enrollment",
+    repo: "learning-management-and-course-enrollment",
+    intro:
+      "SkillTrack separates sign-in, course management and enrollment into Spring Boot services behind a Spring Cloud Gateway.",
+    sections: [
+      [
+        "A learner joins a course",
+        "An Angular interface brings the workflows together. The course service describes what a learner can join. The enrollment service records which learner joined which course. Changing a course title should leave those memberships intact.",
+      ],
+    ],
+  },
+  {
+    id: "ecommerce",
+    title: "E-commerce platform",
+    company: "Independent project",
+    area: "Order management",
+    repo: "ecommerce-order-management-system",
+    intro:
+      "An Angular storefront routes customer, catalog and order requests through Spring Cloud Gateway to three Spring Boot services.",
+    sections: [
+      [
+        "Who owns the order?",
+        "Each service has its own MySQL database. The catalog can change a price after checkout. The order record needs to preserve what the customer agreed to pay when the purchase was placed.",
+      ],
+    ],
+  },
 ];

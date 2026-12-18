@@ -9,13 +9,14 @@ import {
   CodeXml,
   ArrowRight,
 } from "lucide-react";
-import { studies, independent } from "../data/caseStudies";
+import { studies } from "../data/caseStudies";
 import { AgentFlow } from "./AIWork";
 import { StudyLinks } from "./Sections";
 import { PERSONAL } from "../data/portfolioData";
 import { PREP_COURSES } from "../prep/prepData";
 
 import { zohoGuides } from "../data/zohoGuides";
+import { references } from "../data/projectReferences";
 import DesignLayout from "../projects/viewer/DesignLayout";
 
 const designs = {
@@ -27,6 +28,7 @@ const designs = {
   "ml-lead-scoring": lazy(() => import("../projects/MLLeadScoringProject")),
   "access-mgmt": lazy(() => import("../projects/AccessMgmtProject")),
 };
+const DesignExample = lazy(() => import("../projects/DesignExample"));
 const Notes = lazy(() => import("../prep/PrepPlatform"));
 const Assistant = lazy(() => import("./Assistant"));
 const Methods = lazy(() => import("./methods/Methods"));
@@ -70,9 +72,6 @@ function Catalog() {
         s.ai ? "AI engineering" : "",
         s.sections.flat().join(" "),
       ]),
-  );
-  const other = independent.filter(
-    (p) => (!aiOnly || ["ScopeAI", "SEC GPT"].includes(p[0])) && matches(p),
   );
   return (
     <div className="article">
@@ -123,34 +122,7 @@ function Catalog() {
           <ArrowUpRight />
         </a>
       ))}
-      {other.length > 0 && (
-        <>
-          <h3>Independent projects</h3>
-          {other.map(([name, desc, repo]) => {
-            const body = (
-              <div>
-                <strong>{name}</strong>
-                <p>{desc}</p>
-              </div>
-            );
-            return repo ? (
-              <a
-                className="result"
-                key={name}
-                href={PERSONAL.socialLinks.github + "/" + repo}
-              >
-                {body}
-                <ArrowUpRight />
-              </a>
-            ) : (
-              <div key={name} className="result">
-                {body}
-              </div>
-            );
-          })}
-        </>
-      )}
-      {!results.length && !other.length && (
+      {!results.length && (
         <button className="inline-link" onClick={() => setQuery("")}>
           No projects found. Clear search <X size={18} />
         </button>
@@ -207,8 +179,9 @@ const views = [
   ["low-level", "Low-level design", CodeXml],
 ];
 
-function Overview({ study, guide, design }) {
-  const related = study.related || (study.company === "Zoho" ? ["zoho"] : []);
+function Overview({ study, guide }) {
+  const related = study.related || [];
+  const reference = references[study.id];
   return (
     <div className="overview">
       <aside>
@@ -221,6 +194,14 @@ function Overview({ study, guide, design }) {
           </p>
         )}
         {related.length > 0 && <StudyLinks items={related} />}
+        {reference && (
+          <div className="reference">
+            <small>Related reading</small>
+            <a className="source" href={reference[1]}>
+              {reference[0]} <ArrowUpRight size={18} />
+            </a>
+          </div>
+        )}
         {study.repo && (
           <a
             className="source"
@@ -247,7 +228,7 @@ function Overview({ study, guide, design }) {
         )}
         {guide && (
           <div className="product-info">
-            <h2>How it works in Zoho CRM</h2>
+            <h2>{guide.title}</h2>
             <p>{guide.description}</p>
             <a
               className="source"
@@ -255,7 +236,7 @@ function Overview({ study, guide, design }) {
               target="_blank"
               rel="noreferrer"
             >
-              {guide.title} <ArrowUpRight size={18} />
+              Read the Zoho guide <ArrowUpRight size={18} />
             </a>
           </div>
         )}
@@ -265,26 +246,19 @@ function Overview({ study, guide, design }) {
             <p>{body}</p>
           </section>
         ))}
-        {study.id === "s-stack" && (
-          <a className="design-link" href="/how-i-work/orchestration">
-            Explore agent orchestration <ArrowRight size={16} />
-          </a>
-        )}
-        {design && (
-          <a
-            className="design-link"
-            href={"/projects/" + study.id + "/high-level"}
-          >
-            System design <ArrowRight size={16} />
-          </a>
-        )}
+        <a
+          className="design-link"
+          href={"/projects/" + study.id + "/high-level"}
+        >
+          Explore system design <ArrowRight size={16} />
+        </a>
       </article>
     </div>
   );
 }
 
 function CaseStudy({ study, view }) {
-  const Design = designs[study.id];
+  const Design = designs[study.id] || DesignExample;
   const guide = zohoGuides[study.id];
   const base = "/projects/" + study.id;
   return (
@@ -304,25 +278,23 @@ function CaseStudy({ study, view }) {
         {study.title}
         <span>.</span>
       </h1>
-      {Design && view && (
-        <nav className="view-nav" aria-label="Project views">
-          {views.map(([path, label, Symbol]) => (
-            <a
-              key={label}
-              aria-current={view === path ? "page" : undefined}
-              href={base + (path ? "/" + path : "")}
-            >
-              {createElement(Symbol, { size: 21 })}
-              {label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <nav className="view-nav" aria-label="Project views">
+        {views.map(([path, label, Symbol]) => (
+          <a
+            key={label}
+            aria-current={view === path ? "page" : undefined}
+            href={base + (path ? "/" + path : "")}
+          >
+            {createElement(Symbol, { size: 21 })}
+            {label}
+          </a>
+        ))}
+      </nav>
       {!view ? (
-        <Overview study={study} guide={guide} design={Design} />
+        <Overview study={study} guide={guide} />
       ) : (
         <DesignLayout base={base} view={view} guide={guide}>
-          <Design lowLevel={view === "low-level"} />
+          <Design study={study} lowLevel={view === "low-level"} />
         </DesignLayout>
       )}
     </>
@@ -343,7 +315,7 @@ export default function Reader() {
         Page not found<span>.</span>
       </h1>
     );
-  if (study && mode && (!view || designs[slug]) && !rest.length) {
+  if (study && mode && !rest.length) {
     title = study.title + (view ? " · " + mode[1] : "");
     content = <CaseStudy study={study} view={view} />;
   } else if (section === "projects" && !slug) {

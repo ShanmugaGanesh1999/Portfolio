@@ -32,14 +32,17 @@ export const zohoGuides = {
   },
   "record-validation": {
     title: "Working with validation rules",
-    href: help + "validation-rules/articles/create-validation-rules",
+    href:
+      help +
+      "validation-rules/articles/create-validation-rules#To_create_a_validation_rule",
     description:
       "Administrators specify when a field value is invalid and what message a user should see. A rule can stop a save and explain how to correct the record.",
   },
   "rollup-summary": {
     title: "Configure a rollup summary field",
     href:
-      help + "customizing-fields/articles/types-of-fields#Rollup_summary_field",
+      help +
+      "customizing-fields/articles/types-of-fields#Configuring_a_rollup_field",
     description:
       "A rollup field summarizes related records on their parent. For example, an account can show the combined value of won deals by filtering the related list and summing the amounts.",
   },

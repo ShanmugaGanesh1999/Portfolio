@@ -46,7 +46,7 @@ test("each Zoho feature includes its own official product guide", () => {
 test("Anna University profile lists degree, location and GPA without graduation year", () => {
   const entry = EDUCATION.find((e) => e.institution === "Anna University");
   assert.equal(entry.degree, "Bachelor’s in Information Technology");
-  assert.equal(entry.city, "Chennai");
+  assert.equal(entry.city, "Chennai, India");
   assert.equal(entry.gpa, "3.45");
   assert.doesNotMatch(JSON.stringify(entry), /(?:19|20)\d{2}/);
 });
@@ -55,7 +55,7 @@ test("portfolio skills separate frameworks and highlight AI development", () => 
   const skills = Object.fromEntries(
     TECH_STACK.map((group) => [group.title, group.items.join(" ")]),
   );
-  assert.doesNotMatch(skills.Frontend, /Next\.js|Angular/);
+  assert.match(skills.Frontend, /React .*Angular .*Tailwind CSS/);
   assert.match(skills.Frameworks, /Next\.js/);
   assert.match(skills.AI_Engineering, /Multi-agent orchestration/);
   assert.match(skills.AI_Assisted_Development, /Claude Code .*OpenAI Codex/);
@@ -80,4 +80,57 @@ test("AI case studies keep the five public repositories and agent projects disco
   );
   for (const id of ["s-stack", "code-review-agent", "jira-mcp"])
     assert.ok(projects.some((project) => project.id === id));
+});
+
+test("all projects have a complete design walkthrough", async () => {
+  const { designExamples } = await import("../src/data/designExamples.js");
+  assert.deepEqual(
+    new Set([...Object.keys(PROJECT_TABS), ...Object.keys(designExamples)]),
+    new Set(studies.map((s) => s.id)),
+  );
+  for (const [id, design] of Object.entries(designExamples)) {
+    assert.equal(new Set(design.flow.map(([name]) => name)).size, 4, id);
+    assert.ok(
+      design.flow.every(([name, body]) => name && body),
+      id,
+    );
+    assert.ok(
+      design.decision &&
+        design.check &&
+        design.rule &&
+        Object.keys(design.example).length,
+      id,
+    );
+  }
+});
+
+test("rollup summary points at field configuration and skills cover the current toolkit", () => {
+  assert.equal(
+    new URL(zohoGuides["rollup-summary"].href).hash,
+    "#Configuring_a_rollup_field",
+  );
+  assert.equal(EDUCATION[0].degree, "Masters in Computer Science");
+  const tools = TECH_STACK.flatMap((g) =>
+    g.items.flatMap((t) => t.split(" / ")),
+  );
+  for (const tool of [
+    "Go",
+    "LangChain",
+    "FastMCP",
+    "Grok",
+    "Gemini",
+    "Antigravity",
+    "Spring",
+    "REST API",
+    "GraphQL API",
+    "Drizzle ORM",
+    "AWS Glue",
+    "Amazon Kinesis",
+    "Apache Flink",
+    "Terraform",
+    "Jenkins",
+    "Microsoft Entra ID",
+  ])
+    assert.ok(tools.includes(tool), tool);
+  assert.ok(!tools.includes("Rust"));
 });

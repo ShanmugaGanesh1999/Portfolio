@@ -228,7 +228,7 @@
 }
 .method-toc {
   position: sticky;
-  top: 32px;
+  top: calc(var(--nav) + 24px);
 }
 .method-toc a {
   display: flex;

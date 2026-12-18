@@ -19,7 +19,7 @@ export const PERSONAL = {
   resumeUrl: "/Shanmuga_Ganesh_Resume.pdf",
   resumeLabel: "GET_RESUME.PDF",
   resumeVersion: "v2026_10_AI_DATA",
-  calendlyUrl: import.meta.env?.VITE_CALENDLY_URL || "#",
+  bookingUrl: import.meta.env?.VITE_BOOKING_URL || "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3LSrZeOrM-HAA19vSC3uP_hNRiHVlELI7I1wXF7gqo-QCvmfWxR1DUCLKXISQflldBf-kRdWnW",
   socialLinks: {
     github: import.meta.env?.VITE_GITHUB_URL || "https://github.com/ShanmugaGanesh1999",
     linkedin: import.meta.env?.VITE_LINKEDIN_URL || "https://linkedin.com/in/shanmuga-ganesh",
@@ -38,7 +38,7 @@ export const STATS = [
 export const ABOUT = {
   paragraphs: [
     "Senior Full-Stack AI and Data Engineer with 8+ years of experience building enterprise, fintech, healthcare, and AI platforms. I work with Java, Python, PySpark, React, Next.js, and AWS.",
-    "I build AI agents with LangGraph and MCP, coordinate multiple agents around shared specifications and use Claude Code, OpenAI Codex and GitHub Copilot in development.",
+    "I build AI agents with LangGraph and MCP, coordinate multiple agents around shared specifications and use Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Antigravity and Grok in development.",
     "I lead engineering teams on Sherwin-Williams' AI-SDLC platform for 2K+ learners. My work spans Databricks Medallion pipelines, Spark performance tuning, and entity matching that resolves records into canonical IDs.",
     "I built a security master for fintech market data and clinical research pipelines with record linkage, deduplication, and data quality scoring. I focus on distributed systems, big data engineering, customer-facing APIs, and technical leadership.",
   ],
@@ -49,43 +49,43 @@ export const TECH_STACK = [
     title: "AI_Engineering",
     status: "AGENTS",
     statusColor: "accent",
-    items: ["AI Agents / Multi-agent orchestration / LangGraph / MCP", "Tool calling / Human approval / Hybrid RAG / LLM evaluation", "Amazon Bedrock / Azure OpenAI / OpenSearch"],
+    items: ["AI Agents / Multi-agent orchestration / LangGraph / LangChain / MCP / FastMCP / Claude / OpenAI", "Tool calling / Human approval / Hybrid RAG / LLM evaluation", "Amazon Bedrock / Azure OpenAI / OpenSearch"],
   },
   {
     title: "AI_Assisted_Development",
     status: "TOOLS",
     statusColor: "success",
-    items: ["Claude Code / OpenAI Codex / GitHub Copilot", "Spec-driven development / Automated code review / Test execution"],
+    items: ["Claude Code / OpenAI Codex / GitHub Copilot / Gemini / Antigravity / Grok", "Spec-driven development / Automated code review / Test execution"],
   },
   {
     title: "Languages",
     status: "CORE",
     statusColor: "success",
-    items: ["Java", "Python", "TypeScript / JavaScript", "SQL"],
+    items: ["Java", "Python", "TypeScript / JavaScript", "SQL", "Go"],
   },
   {
     title: "Frontend",
     status: "UI",
     statusColor: "accent",
-    items: ["React", "HTML5 / CSS3", "JavaScript / TypeScript"],
+    items: ["React / Angular / Tailwind CSS", "HTML5 / CSS3", "JavaScript / TypeScript"],
   },
   {
     title: "Frameworks",
     status: "WEB",
     statusColor: "accent",
-    items: ["Next.js / Angular / Tailwind CSS", "Spring Boot / Django REST / FastAPI / Express"],
+    items: ["Next.js / Qt", "Spring Boot / Django REST / FastAPI / Express"],
   },
   {
     title: "Backend_And_APIs",
     status: "SERVICES",
     statusColor: "variable",
-    items: ["Spring Security / Hibernate", "Node.js / Celery / BullMQ", "REST / GraphQL / WebSockets / API Versioning", "Prisma / Drizzle ORM"],
+    items: ["Spring / Spring Security / Node.js / Next.js", "REST API / GraphQL API / WebSockets / API Versioning", "Prisma / Hibernate / Drizzle ORM"],
   },
   {
     title: "Data_Engineering",
     status: "LAKEHOUSE",
     statusColor: "func",
-    items: ["Databricks / Lakeflow Jobs / SQL / Dashboards / Unity Catalog", "Apache Spark / PySpark / Spark SQL / Spark Performance Tuning", "Delta Lake / Medallion Lakehouse / ETL / ELT", "Batch and Incremental Ingestion / Configurable Data Intake", "Parquet / Avro / Data Modeling / Data Quality / Data Quality Scoring"],
+    items: ["AWS Glue / Amazon Kinesis / Apache Flink", "Databricks / Lakeflow Jobs / SQL / Dashboards / Unity Catalog", "Apache Spark / PySpark / Spark SQL / Spark Performance Tuning", "Delta Lake / Medallion Lakehouse / ETL / ELT", "Batch and Incremental Ingestion / Configurable Data Intake", "Parquet / Avro / Data Modeling / Data Quality / Data Quality Scoring"],
   },
   {
     title: "Entity_Resolution_And_MDM",
@@ -97,7 +97,7 @@ export const TECH_STACK = [
     title: "Databases_And_Messaging",
     status: "STREAMS",
     statusColor: "func",
-    items: ["PostgreSQL / Lakebase / MySQL", "MongoDB / DynamoDB / Redis", "Kafka / RabbitMQ", "Indexing / Transactions / Query Optimization"],
+    items: ["PostgreSQL / Lakebase / MySQL", "MongoDB / DynamoDB / Redis", "Kafka / RabbitMQ / BullMQ / Celery", "Indexing / Transactions / Query Optimization"],
   },
   {
     title: "AI_And_ML",
@@ -109,13 +109,13 @@ export const TECH_STACK = [
     title: "Cloud_And_DevOps",
     status: "DEVOPS",
     statusColor: "success",
-    items: ["AWS / Azure", "Docker / Kubernetes", "GitHub Actions / CI/CD"],
+    items: ["AWS / Azure", "Docker / Kubernetes", "Jenkins / Terraform / GitHub Actions / CI/CD"],
   },
   {
     title: "Security_And_Testing",
     status: "QUALITY",
     statusColor: "accent",
-    items: ["OAuth 2.0 / OIDC / PKCE / JWT / RBAC / IAM", "Microsoft Entra ID / Better Auth / SSO", "PyTest / JUnit / React Testing Library", "Integration / E2E / API / Performance Testing"],
+    items: ["OAuth 2.0 / OIDC / PKCE / JWT / RBAC / IAM", "Microsoft Entra ID / Better Auth / SSO", "Pytest / JUnit / React Testing Library", "Integration / E2E / API / Performance Testing"],
   },
   {
     title: "Tools",
@@ -180,7 +180,7 @@ export const EXPERIENCE = [
     company: "ZOHO Corporation",
     location: "Chennai, India",
     description: [
-      "In August, I took ownership of several CRM features, including Quick Create for adding related records from a lookup field.",
+      { text: "I worked on Quick Create so salespeople could add related records directly from a lookup field.", projectId: "quick-create", linkText: "Quick Create" },
       { text: "Revamped the Tax Configuration system using Java and API versioning. Enabled backward-compatible tax workflows across 7+ integrated systems with scalable design and reliable release management.", projectId: "tax-config", linkText: "Tax Configuration system" },
       { text: "Built a Java NIO Custom Validation Rules system for CRM record creation and edit flows. Processed 2.3 million records per hour using non-blocking I/O.", projectId: "record-validation", linkText: "Custom Validation Rules" },
       { text: "Built a Kafka-based Rollup Summary pipeline to update parent aggregation fields from child record changes. Processed 1.8 million record events per second by decoupling record updates from aggregation.", projectId: "rollup-summary", linkText: "Rollup Summary" },
@@ -278,7 +278,7 @@ export const CERTIFICATIONS = [
 export const EDUCATION = [
   {
     institution: "Case Western Reserve University",
-    degree: "MS in Computer Science",
+    degree: "Masters in Computer Science",
     city: "Cleveland, OH",
     gpa: "3.78",
     detail: "GPA 3.78 | Cleveland, OH",
@@ -287,43 +287,9 @@ export const EDUCATION = [
   {
     institution: "Anna University",
     degree: "Bachelor’s in Information Technology",
-    city: "Chennai",
+    city: "Chennai, India",
     gpa: "3.45",
-    detail: "GPA 3.45 | Chennai",
+    detail: "GPA 3.45 | Chennai, India",
     coursework: "",
   },
 ];
-
-export const NAV_ITEMS = [
-  { label: "index.sh", icon: "description", sectionId: "hero", folder: "Root_Directory" },
-  { label: "bio.txt", icon: "person", sectionId: "about", folder: "about_me" },
-  { label: "career.log", icon: "history", sectionId: "experience", folder: "about_me" },
-  { label: "tech_stack.json", icon: "settings", sectionId: "expertise", folder: "Lib_Modules" },
-  { label: "deployments.py", icon: "build", sectionId: "work", folder: "Lib_Modules" },
-  { label: "rollup_summary.md", icon: "description", projectId: "rollup-summary", folder: "Projects" },
-  { label: "tax_config.md", icon: "description", projectId: "tax-config", folder: "Projects" },
-  { label: "record_validation.md", icon: "description", projectId: "record-validation", folder: "Projects" },
-  { label: "recent_items.md", icon: "description", projectId: "recent-items", folder: "Projects" },
-  { label: "market_data.md", icon: "description", projectId: "market-data", folder: "Projects" },
-  { label: "campus_iam.md", icon: "description", projectId: "access-mgmt", folder: "Projects" },
-  { label: "ml_lead_scoring.md", icon: "description", projectId: "ml-lead-scoring", folder: "Projects" },
-];
-
-export const ASCII_ART = `  ██████  ██░ ██  ▄▄▄       ███▄    █  ███▄ ▄███▓ █    ██   ▄████  ▄▄▄      
-▒██    ▒ ▓██░ ██▒▒████▄     ██ ▀█   █ ▓██▒▀█▀ ██▒ ██  ▓██▒ ██▒ ▀█▒▒████▄    
-░ ▓██▄   ▒██▀▀██░▒██  ▀█▄  ▓██  ▀█ ██▒▓██    ▓██░▓██  ▒██░▒██░▄▄▄░▒██  ▀█▄  
-  ▒   ██▒░▓█ ░██ ░██▄▄▄▄██ ▓██▒  ▐▌██▒▒██    ▒██ ▓▓█  ░██░░▓█  ██▓░██▄▄▄▄██ 
-▒██████▒▒░▓█▒░██▓ ▓█   ▓██▒▒██░   ▓██░▒██▒   ░██▒▒▒█████▓ ░▒▓███▀▒ ▓█   ▓██▒
-▒ ▒▓▒ ▒ ░ ▒ ░░▒░▒ ▒▒   ▓▒█░░ ▒░   ▒ ▒ ░ ▒░   ░  ░░▒▓▒ ▒ ▒  ░▒   ▒  ▒▒   ▓▒█░
-░ ░▒  ░ ░ ▒ ░▒░ ░  ▒   ▒▒ ░░ ░░   ░ ▒░░  ░      ░░░▒░ ░ ░   ░   ░   ▒   ▒▒ ░
-░  ░  ░   ░  ░░ ░  ░   ▒      ░   ░ ░ ░      ░    ░░░ ░ ░ ░ ░   ░   ░   ▒   
-      ░   ░  ░  ░      ░  ░         ░        ░      ░           ░       ░  
-  ▄████  ▄▄▄       ███▄    █ ▓█████   ██████  ██░ ██ 
- ██▒ ▀█▒▒████▄     ██ ▀█   █ ▓█   ▀ ▒██    ▒ ▓██░ ██▒
-▒██░▄▄▄░▒██  ▀█▄  ▓██  ▀█ ██▒▒███   ░ ▓██▄   ▒██▀▀██░
-░▓█  ██▓░██▄▄▄▄██ ▓██▒  ▐▌██▒▒▓█  ▄   ▒   ██▒░▓█ ░██ 
-░▒▓███▀▒ ▓█   ▓██▒▒██░   ▓██░░▒████▒▒██████▒▒░▓█▒░██▓
- ░▒   ▒  ▒▒   ▓▒█░░ ▒░   ▒ ▒ ░░ ▒░ ░▒ ▒▓▒ ▒ ░ ▒ ░░▒░▒
-  ░   ░   ▒   ▒▒ ░░ ░░   ░ ▒░ ░ ░  ░░ ░▒  ░ ░ ▒ ░▒░ ░
-░ ░   ░   ░   ▒      ░   ░ ░    ░   ░  ░  ░   ░  ░░ ░
-      ░       ░  ░         ░    ░  ░      ░   ░  ░  ░`;

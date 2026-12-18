@@ -1,4 +1,4 @@
-import { studies, independent } from "../src/data/caseStudies.js";
+import { studies } from "../src/data/caseStudies.js";
 import { methods } from "../src/data/methods.js";
 import { DOCUMENTS } from "../src/workspace/documents.js";
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
@@ -30,10 +30,6 @@ for (const guide of methods) {
     ].join("\n"),
   });
 }
-docs.push({
-  name: "Independent projects",
-  content: independent.map((p) => p.join(" ")).join("\n"),
-});
 await mkdir("worker/generated", { recursive: true });
 await writeFile(
   "worker/generated/context.js",
