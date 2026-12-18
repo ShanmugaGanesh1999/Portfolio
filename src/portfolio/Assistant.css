@@ -1,0 +1,122 @@
+.assistant .search-field button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+}
+.assistant .search-field button:disabled {
+  background: #222;
+}
+.assistant small,
+.ask-reset,
+.ask-label {
+  color: #646460;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ask-suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+  margin-top: 38px;
+}
+.ask-suggestions button,
+.ask-links a,
+.ask-reset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ask-suggestions button {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 530;
+}
+.ask-suggestions svg {
+  flex: none;
+  color: var(--orange);
+}
+.ask-suggestions button:hover,
+.ask-reset:hover {
+  color: var(--orange);
+}
+.ask-thread {
+  max-height: 40dvh;
+  overflow: auto;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.ask-thread section {
+  padding: 22px 12px 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.page .ask-thread h2 {
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+.ask-label {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ask-label:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+}
+.assistant .ask-thread p {
+  margin-top: 6px;
+  max-width: 74ch;
+  white-space: pre-line;
+}
+.ask-links {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.ask-reset {
+  margin: 12px 0 0 auto;
+}
+.ask-dots {
+  color: var(--orange);
+  letter-spacing: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask-dots {
+    animation: ask-pulse 0.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes ask-pulse {
+  to {
+    opacity: 0.25;
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 760px) {
+  .ask-suggestions {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+  .assistant .search-field {
+    margin-top: 10px;
+    padding: 10px 0;
+  }
+  .ask-suggestions button {
+    padding: 14px 0;
+  }
+}

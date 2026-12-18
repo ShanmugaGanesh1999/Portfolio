@@ -1,90 +1,78 @@
-import { useState } from "react";
-import { chatQuery, getSuggestedQuestions } from "../services/chatService";
-import { studies } from "../data/caseStudies";
-import { methods } from "../data/methods";
-import { ABOUT, TECH_STACK } from "../data/portfolioData";
-import ReactMarkdown from "react-markdown";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, ArrowUpRight, Square, RotateCcw } from "lucide-react";
+import { chatQuery } from "../services/chatService";
+import { suggestions } from "../services/questions";
+import { streamOutput } from "../shell/claude/streamOutput";
+import "./Assistant.css";
 
-function lookup(question) {
-  if (/current|working on|latest role/i.test(question))
-    return (
-      studies[0].intro + " [Cover the Codebase](/projects/cover-the-codebase)"
-    );
-  const terms =
-    question
-      .toLowerCase()
-      .replace("upwinai", "upwin")
-      .match(/[a-z0-9]{3,}/g)
-      ?.filter(
-        (word) =>
-          ![
-            "about",
-            "the",
-            "his",
-            "did",
-            "what",
-            "shanmuga",
-            "tell",
-            "are",
-            "project",
-            "work",
-            "how",
-          ].includes(word),
-      ) || [];
-  const specific = studies.find((s) =>
-    question.toLowerCase().includes(s.title.toLowerCase()),
-  );
-  if (specific)
-    return (
-      specific.intro + " [Read the case study](/projects/" + specific.id + ")"
-    );
-  if (terms.includes("skills"))
-    return TECH_STACK.map((s) => s.items.join(", ")).join("\n\n");
-  if (
-    /how (do you|does he|does shanmuga) (work|use ai)|agentic coding|workflow|orchestration patterns/i.test(
-      question,
-    )
-  ) {
-    return [
-      "[How I work](/how-i-work)",
-      ...methods.map(
-        ({ id, title, summary }) =>
-          `- [${title}](/how-i-work/${id}) — ${summary}`,
-      ),
-    ].join("\n");
-  }
-  if (
-    /\b(ai|agent[s]?|codex|claude|copilot|llm[s]?|mcp|langgraph)\b/i.test(
-      question,
-    )
-  ) {
-    return "I built [S-Stack](/projects/s-stack) to coordinate specialized agents, a [code review agent](/projects/code-review-agent) for pull requests and a [LangGraph agent](/projects/guarded-agent) that waits for approval. I also use Claude Code, OpenAI Codex and GitHub Copilot. [Browse AI projects](/projects?focus=ai)";
-  }
-  const matches = studies.filter((s) =>
-    terms.some((t) =>
-      (s.title + " " + s.company + " " + s.area).toLowerCase().includes(t),
-    ),
-  );
-  if (/contact|phone|email|reach/i.test(question))
-    return "[Contact information](/#contact)";
-  return matches.length
-    ? matches
-        .map((s) => "[" + s.title + "](/projects/" + s.id + ") — " + s.intro)
-        .join("\n\n")
-    : ABOUT.paragraphs.join("\n\n");
-}
-
+const labels = {
+  ai: "Portfolio AI",
+  portfolio: "From the portfolio",
+  limit: "AI limit reached · From the portfolio",
+  scope: "Topic guide",
+  error: "Chat unavailable",
+  pending: "Reading the portfolio",
+};
 export default function Assistant() {
-  const [answer, setAnswer] = useState("");
+  const [turns, setTurns] = useState([]);
+  const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
-  async function ask(q) {
-    if (busy || !q.trim()) return;
+  const controller = useRef(null);
+  const input = useRef(null);
+  const thread = useRef(null);
+  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    const node = thread.current;
+    if (node) node.scrollTop = node.scrollHeight;
+  }, [turns]);
+  async function ask(question) {
+    const query = question.trim();
+    if (controller.current || query.length < 2) return;
+    const topic = turns.at(-1)?.sources[0]?.href;
+    const request = new AbortController();
+    controller.current = request;
+    const { signal } = request;
+    const base = turns.slice(-5);
+    function show(kind, answer = "", sources = []) {
+      if (!signal.aborted)
+        setTurns([...base, { query, kind, answer, sources }]);
+    }
+    setValue("");
     setBusy(true);
+    show("pending");
+    const timer = setTimeout(() => request.abort(), 31000);
     try {
-      setAnswer(import.meta.env.DEV ? lookup(q) : await chatQuery(q));
-    } catch {
-      setAnswer(lookup(q));
+      const { kind, answer, sources } = await chatQuery(query, {
+        topic,
+        signal,
+      });
+      if (kind === "ai")
+        await streamOutput(
+          (emit) => emit(answer),
+          (text) => show(kind, text),
+          {
+            signal,
+            delay: 0,
+            animate: !window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches,
+          },
+        );
+      show(kind, answer, sources);
+    } catch (error) {
+      show(
+        "error",
+        error.message.startsWith("Please wait")
+          ? error.message
+          : "I couldn’t reach the assistant. Try again or browse the projects.",
+        [{ name: "All projects", href: "/projects" }],
+      );
     } finally {
+      clearTimeout(timer);
+      controller.current = null;
+      if (signal.aborted) {
+        setTurns(base);
+        setValue(query);
+      }
       setBusy(false);
     }
   }
@@ -93,32 +81,115 @@ export default function Assistant() {
       <h1>
         Ask about my work<span>.</span>
       </h1>
-      {import.meta.env.DEV && (
-        <p>Search the portfolio for answers from my project notes.</p>
+      <p className="ask-intro">
+        Explore my projects, career and{" "}
+        <a href="/how-i-work">how I work with AI</a>.
+      </p>
+      {turns.length > 0 && (
+        <>
+          <div
+            className="ask-thread"
+            ref={thread}
+            tabIndex={0}
+            aria-label="Conversation"
+            role="region"
+          >
+            {turns.map(({ query, kind, answer, sources }, i) => (
+              <section key={i}>
+                <h2>{query}</h2>
+                <div className="ask-label">
+                  {labels[kind]}
+                  {kind === "pending" && (
+                    <span className="ask-dots" aria-hidden="true">
+                      •••
+                    </span>
+                  )}
+                </div>
+                <p>{answer}</p>
+                <div className="ask-links">
+                  {sources.map(({ name, href }) => (
+                    <a key={href} href={href}>
+                      {name}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <button
+            className="ask-reset"
+            disabled={busy}
+            onClick={() => {
+              setTurns([]);
+              setValue("");
+              input.current.focus();
+            }}
+          >
+            <RotateCcw size={14} />
+            Start over
+          </button>
+        </>
       )}
+      <div className="sr-only" role="status">
+        {busy ? "Finding an answer" : turns.at(-1)?.answer}
+      </div>
       <form
+        className="search-field"
         onSubmit={(e) => {
           e.preventDefault();
-          ask(e.target.elements.query.value);
+          ask(value);
         }}
-        className="search-field"
       >
         <input
           name="query"
-          placeholder="Ask about a project or skill"
+          ref={input}
+          aria-label="Your question"
+          placeholder={
+            turns.length ? "Ask a follow-up" : "Ask about a project or skill"
+          }
+          autoComplete="off"
           required
+          minLength={2}
           maxLength={500}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          readOnly={busy}
         />
-        <button disabled={busy}>Ask</button>
+        {busy ? (
+          <button
+            key="stop"
+            type="button"
+            onClick={() => controller.current?.abort()}
+            aria-label="Stop"
+          >
+            <Square size={14} fill="currentColor" />
+          </button>
+        ) : (
+          <button
+            key="ask"
+            type="submit"
+            disabled={value.trim().length < 2}
+            aria-label="Ask"
+          >
+            <ArrowUp size={21} />
+          </button>
+        )}
       </form>
-      <div aria-live="polite">
-        {busy ? "Searching…" : <ReactMarkdown>{answer}</ReactMarkdown>}
-      </div>
-      {getSuggestedQuestions().map((q) => (
-        <button key={q} className="inline-link" onClick={() => ask(q)}>
-          {q}
-        </button>
-      ))}
+      <small>
+        Questions go to OpenRouter for AI answers. Keep personal details out.
+        When AI is unavailable, you’ll see portfolio notes.
+      </small>
+      {!turns.length && (
+        <div className="ask-suggestions">
+          {suggestions.map((q) => (
+            <button key={q} onClick={() => ask(q)}>
+              {q}
+              <ArrowUpRight size={18} />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
